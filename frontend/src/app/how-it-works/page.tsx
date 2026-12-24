@@ -1,47 +1,39 @@
-import Link from "next/link";
-import { Cards, Page, Section } from "@/components/page";
-import { Button } from "@/components/button";
-import { AGENTS, AGENT_ORDER } from "@/config/agents";
+import { LOGIN_URL } from "@/config/app";
+import { LinkButton } from "@/components/button";
+import { FinalCta, PageHero, Section, Shell } from "@/components/layout";
 
-export const metadata = { title: "How it works", description: "From the first suspicious login to a signed decision and a record of it." };
+export const metadata = { title: "How It Works", description: "One simulated case, from the first suspicious login to the record of a human decision." };
 
 const CASE = [
-  { time: "3:12:04", title: "Watch", text: "Failed logins jump far above normal. A fixed rule raises the alarm, so detection does not depend on an AI's mood." },
-  { time: "3:12:41", title: "Investigate", text: "Agents collect the events, link the addresses and accounts, and weigh other explanations." },
-  { time: "3:13:02", title: "Explain", text: "A short summary is written. Each claim points to an event, and open questions are listed." },
-  { time: "3:13:05", title: "Approve", text: "The action is held. The right person sees its effect and how to undo it, then signs yes or no." },
-  { time: "3:14:12", title: "Record", text: "The action runs, the result is checked and every step is added to the audit trail." },
+  { time: "3:12:04", stage: "Watch", title: "Failed logins jump", text: "A fixed rule raises the alarm, so detection does not depend on an AI's judgement.", artifact: "Alarm: failed logins far above normal" },
+  { time: "3:12:41", stage: "Investigate", title: "The pieces are connected", text: "Agents collect the events, link addresses and accounts, and consider other explanations.", artifact: "14 addresses, 2 accounts, one shared list" },
+  { time: "3:13:02", stage: "Explain", title: "A brief a person can read", text: "Each claim points to an event. What is not known is listed, not guessed.", artifact: "Unknown: where the passwords came from" },
+  { time: "3:13:05", stage: "Approve", title: "The work stops and waits", text: "The right person sees the effect and how to undo it, then signs yes or no.", artifact: "Held: block 14 addresses, reset 2 passwords" },
+  { time: "3:14:12", stage: "Record", title: "Run, check, write it down", text: "If approved, the action runs, the result is verified and every step joins the trail.", artifact: "Approved by name, action checked" },
 ];
 
 export default function HowItWorks() {
   return (
-    <Page title="From a strange login to a signed decision" lead="AI does the reading and reasoning. Plain code and people hold the authority. This is one night, step by step.">
-      <Section title="One case, in order" tone="white">
-        <ol className="divide-y divide-line border-y border-line">
+    <Shell>
+      <PageHero eyebrow="How it works" title="One night, one case, five stages" lead="A simulated login attack, told in order.">
+        <LinkButton href={LOGIN_URL} arrow>Launch Demo</LinkButton>
+        <LinkButton href="/docs/workflow" variant="secondary">Read the workflow guide</LinkButton>
+      </PageHero>
+      <Section title="The timeline">
+        <ol className="relative ml-2 border-l">
           {CASE.map((c) => (
-            <li key={c.title} className="grid gap-2 py-5 md:grid-cols-[7rem_12rem_1fr]">
-              <span className="tabular font-mono text-sm text-muted">{c.time}</span>
-              <h3 className="text-lg font-semibold">{c.title}</h3>
-              <p className="text-muted">{c.text}</p>
+            <li key={c.stage} className="reveal relative pb-14 pl-8 last:pb-0">
+              <span className={`absolute -left-[7px] top-1.5 size-3.5 rounded-full border-2 ${c.stage === "Approve" ? "border-amber bg-amber" : "border-muted bg-bg"}`} aria-hidden />
+              <p className="tabular font-mono text-sm text-muted">{c.time} · {c.stage}</p>
+              <div className="mt-2 grid gap-5 lg:grid-cols-[1.3fr_1fr]">
+                <div><h3 className="text-2xl font-medium">{c.title}</h3><p className="mt-2 max-w-xl text-muted">{c.text}</p></div>
+                <p className={`plate self-start p-4 font-mono text-sm ${c.stage === "Approve" ? "!border-amber text-amber" : ""}`}>{c.artifact}</p>
+              </div>
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-sm text-muted">Times are from the simulated case in the demo.</p>
       </Section>
-      <Section title="Eight agents, one job each" tone="dark">
-        <Cards dark items={AGENT_ORDER.map((k) => ({ title: AGENTS[k].name, text: AGENTS[k].description }))} />
-      </Section>
-      <Section title="What the AI is not allowed to do">
-        <Cards items={[
-          { title: "Invent an action", text: "Actions come from a short list that you enable one at a time." },
-          { title: "Run an action itself", text: "A separate step checks the approval before anything changes." },
-          { title: "Take orders from logs", text: "Text found in your data is treated as data, never as an instruction." },
-        ]} />
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild size="lg"><Link href="/demo">Try it yourself</Link></Button>
-          <Button asChild variant="outline" size="lg"><Link href="/security">See the safeguards</Link></Button>
-        </div>
-      </Section>
-    </Page>
+      <FinalCta title="Make the call yourself." />
+    </Shell>
   );
 }

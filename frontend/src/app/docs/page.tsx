@@ -1,19 +1,20 @@
 import Link from "next/link";
-import { DOCS } from "@/features/docs/content";
+import { ARTICLES } from "@/features/docs/articles";
 
-export const metadata = { title: "Documentation" };
+export const metadata = { title: "Documentation", description: "Guides to AEGIS, its approval model and the interactive demo." };
 
 export default function DocsHome() {
   return (
     <>
-      <h1 className="display text-4xl">Documentation</h1>
-      <p className="mt-2 text-base text-muted">How to use the demo, who approves what, and how AEGIS will connect to your systems.</p>
-      <ul className="mt-8 divide-y divide-line border-y border-line">
-        {DOCS.map((d) => (
-          <li key={d.slug}>
-            <Link href={`/docs/${d.slug}`} className="block py-5 hover:bg-surface">
-              <span className="block text-lg font-semibold text-ink">{d.title}</span>
-              <span className="block text-sm text-muted">{d.summary}</span>
+      <p className="eyebrow">Documentation</p>
+      <h1 className="mt-4 text-4xl font-semibold">Understand AEGIS</h1>
+      <p className="mt-4 max-w-2xl text-lg text-muted">What it does, who decides and how to try it.</p>
+      <ul className="mt-10 border-t">
+        {ARTICLES.map((a) => (
+          <li key={a.slug} className="border-b">
+            <Link href={`/docs/${a.slug}`} className="group grid gap-1 py-5 sm:grid-cols-[16rem_1fr]">
+              <span className="font-medium group-hover:text-amber">{a.title}</span>
+              <span className="text-muted">{a.summary}</span>
             </Link>
           </li>
         ))}

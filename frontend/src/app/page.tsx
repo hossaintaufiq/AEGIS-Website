@@ -1,10 +1,6 @@
-import type { Metadata } from "next";
-import { Landing } from "@/features/marketing/landing";
+import { Shell } from "@/components/layout";
+import { Home } from "@/features/home/home";
 
-export const metadata: Metadata = {
-  title: { absolute: "AEGIS: Autonomous AI cyber defense. Always accountable." },
-};
-
-export default function Home() {
-  return <Landing />;
+export default function Page() {
+  return <Shell><Home /></Shell>;
 }
