@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const PAGES = ["/", "/demo", "/contact", "/how-it-works", "/security", "/investors", "/docs", "/docs/start", "/docs/how-it-works", "/docs/connect", "/docs/roles"];
+const PAGES = ["/", "/demo", "/contact", "/how-it-works", "/security", "/investors", "/docs", "/docs/start", "/docs/approvals", "/docs/connect", "/docs/roles", "/docs/data"];
 
 async function seriousViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
@@ -43,3 +43,12 @@ for (const attack of ["Login attack", "SQL injection"]) {
     expect(await seriousViolations(page)).toEqual([]);
   });
 }
+
+test("every internal link on the site resolves", async ({ page, request }) => {
+  const links = new Set<string>(["/docs/how-it-works"]);
+  for (const path of PAGES) {
+    await page.goto(path);
+    for (const href of await page.locator('a[href^="/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) links.add(href);
+  }
+  for (const href of links) expect((await request.get(href)).status(), href).toBe(200);
+});

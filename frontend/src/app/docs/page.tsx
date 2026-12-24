@@ -7,7 +7,7 @@ export default function DocsHome() {
   return (
     <>
       <h1 className="display text-4xl">Documentation</h1>
-      <p className="mt-2 text-base text-muted">How to use the demo and how AEGIS will connect to your systems.</p>
+      <p className="mt-2 text-base text-muted">How to use the demo, who approves what, and how AEGIS will connect to your systems.</p>
       <ul className="mt-8 divide-y divide-line border-y border-line">
         {DOCS.map((d) => (
           <li key={d.slug}>
