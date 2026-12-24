@@ -12,6 +12,7 @@ The public landing page and documentation. The product is a separate app; "Try d
 
 Import the repository and set **Root Directory** to `frontend`.
 To point the demo links somewhere else, set `NEXT_PUBLIC_APP_URL` and redeploy.
+To take access requests, set `NEXT_PUBLIC_CONTACT_EMAIL`.
 
 ## Keep in step with the product
 

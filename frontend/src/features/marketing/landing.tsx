@@ -6,8 +6,9 @@ import { AGENTS, type AgentKey } from "@/config/agents";
 import { CaseReplay } from "./case-replay";
 import { Hero } from "./hero";
 import { HeroStory } from "./hero-story";
+import { Sandbox } from "./sandbox";
 import { SiteFooter, SiteHeader } from "./site-chrome";
-import { LOGIN_URL } from "@/config/app";
+import { CONTACT_EMAIL, LOGIN_URL } from "@/config/app";
 
 const wrap = "mx-auto max-w-6xl px-4 sm:px-8";
 const h2 = "text-3xl font-semibold tracking-tight sm:text-4xl";
@@ -42,6 +43,20 @@ const SOURCES = [
   { name: "Cloud and identity, read-only", gives: "Audit logs and admin changes from your cloud and login provider" },
   { name: "Security tools", gives: "Alerts from your firewall, endpoint protection or SIEM" },
   { name: "Action permission, optional", gives: "A separate, narrow key to end sessions or block an IP. Off by default" },
+];
+
+const AUDIT = [
+  { time: "09:38", who: "Rule", what: "Alarm: many failures, then a success" },
+  { time: "09:39", who: "Investigator", what: "Evidence e_101, e_161 and e_162 attached" },
+  { time: "09:40", who: "Guardian", what: "Proposed blocking the address for one hour" },
+  { time: "09:42", who: "Approver", what: "Approved the block" },
+  { time: "09:42", who: "Executor", what: "Block applied and checked" },
+];
+
+const PLANS = [
+  { name: "Demo", price: "Free", text: "Portals, approvals, policies and four attack scenarios on simulated data.", available: true },
+  { name: "Live detection", price: "Not announced", text: "Stolen logins and website probing on a real website, with approved response.", available: false },
+  { name: "Private installation", price: "Not announced", text: "Runs inside your own network, with cloud and identity connectors.", available: false },
 ];
 
 const STAGES = [
@@ -79,7 +94,7 @@ export function Landing() {
           </ol>
         </section>
 
-        <section className="border-y border-line bg-surface">
+        <section id="agents" className="scroll-mt-16 border-y border-line bg-surface">
           <div className={`${wrap} py-20`}>
             <h2 className={h2}>One coordinator, seven specialists</h2>
             <p className={lead}>Each agent has one job, its own tools and limited permissions. They report to Command, which checks every report before the next step.</p>
@@ -102,7 +117,7 @@ export function Landing() {
           </div>
         </section>
 
-        <section className={`${wrap} py-20`}>
+        <section id="guarantee" className={`${wrap} scroll-mt-16 py-20`}>
           <h2 className={h2}>What makes AEGIS different</h2>
           <p className={lead}>Plenty of tools raise alarms, and AI can write a confident summary of anything. AEGIS is designed around four rules so you can check its work.</p>
           <div className="mt-10 max-w-2xl"><CaseReplay /></div>
@@ -114,6 +129,21 @@ export function Landing() {
               </div>
             ))}
           </dl>
+        </section>
+
+        <section id="audit" className={`${wrap} scroll-mt-16 pb-20`}>
+          <h2 className={h2}>Audit trail</h2>
+          <p className={lead}>Who did what, and when. Every alarm, proposal, decision and action is recorded, and the demo lets you export the log as CSV.</p>
+          <ol className="panel mt-8 divide-y divide-line rounded-2xl">
+            {AUDIT.map((a) => (
+              <li key={a.what} className="grid gap-1 px-5 py-4 sm:grid-cols-[5rem_9rem_1fr]">
+                <span className="tabular font-mono text-sm text-accent">{a.time}</span>
+                <span className="font-semibold">{a.who}</span>
+                <span className="text-muted">{a.what}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-3 text-sm text-muted">Illustrative entries from a simulated case.</p>
         </section>
 
         <section id="features" className="scroll-mt-20 border-y border-line bg-surface">
@@ -171,6 +201,23 @@ export function Landing() {
           </div>
         </section>
 
+        <section id="pricing" className={`${wrap} scroll-mt-16 pt-20`}>
+          <h2 className={h2}>Pricing</h2>
+          <p className={lead}>The demo is free. Prices for live protection will be announced when it is ready.</p>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {PLANS.map((p) => (
+              <li key={p.name} className="panel flex flex-col rounded-2xl p-6">
+                <h3 className="text-lg font-semibold">{p.name}</h3>
+                <p className="mt-2 text-2xl font-semibold text-accent">{p.price}</p>
+                <p className="mb-6 mt-3 text-sm text-muted">{p.text}</p>
+                <Button asChild variant={p.available ? "primary" : "outline"} size="lg" className="mt-auto">
+                  <Link href={p.available ? LOGIN_URL : "#access"}>{p.available ? "Open the demo" : "Ask for access"}</Link>
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className={`${wrap} py-20`}>
           <h2 className={h2}>Questions</h2>
           <div className="mt-8 max-w-3xl border-t border-line">
@@ -181,10 +228,15 @@ export function Landing() {
               </details>
             ))}
           </div>
-          <div className="mt-16 rounded-2xl border border-line-strong bg-surface p-8 sm:p-12">
-            <h2 className={h2}>See a case from start to finish</h2>
-            <p className={lead}>Sign in with a demo role, open an incident, approve the response and check the audit log.</p>
-            <Button asChild variant="primary" size="lg" className="mt-6"><Link href={LOGIN_URL}>Try demo</Link></Button>
+          <div id="access" className="panel mt-16 scroll-mt-24 rounded-2xl p-8 sm:p-12">
+            <h2 className={h2}>Request access</h2>
+            <p className={lead}>{CONTACT_EMAIL
+              ? "Tell us what you run and what you want to protect. Meanwhile, walk through a case in the demo."
+              : "Access requests are not open yet. You can walk through a case in the demo today."}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {CONTACT_EMAIL && <Button asChild variant="primary" size="lg"><a href={`mailto:${CONTACT_EMAIL}?subject=AEGIS%20access`}>Email us</a></Button>}
+              <Sandbox label="Explore the demo" variant="outline" />
+            </div>
           </div>
         </section>
       </main>
