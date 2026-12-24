@@ -72,7 +72,7 @@ function Layer({ index, active, marked, dim, tone, still }: { index: number; act
     });
     if (rail.current) {
       rail.current.emissiveIntensity = THREE.MathUtils.lerp(rail.current.emissiveIntensity, active ? 2.4 : dim ? 0.05 : 0.25, k);
-      rail.current.emissive.lerp(active ? colours.tone : colours.tone.set("#ffb000"), k);
+      rail.current.emissive.lerp(active && tone !== "#ff8a00" ? colours.tone : colours.tone.set("#ffb000"), k);
     }
   });
   return (
