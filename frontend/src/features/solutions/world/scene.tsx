@@ -1,14 +1,14 @@
 "use client";
 
-import { ContactShadows, Html, RoundedBox } from "@react-three/drei";
+import { ContactShadows, RoundedBox } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { createContext, useContext, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { AREAS, STAGES, type AreaId, type Decision } from "./stages";
+import { AREAS, type AreaId, type Decision } from "./stages";
 
 export interface WorldProps {
   stage: number | null; decision: Decision; still: boolean; running: boolean; lite: boolean;
-  drag: React.RefObject<number>; onPick: (stage: number) => void; onReady: () => void;
+  drag: React.RefObject<number>; getLabel: (stage: number) => HTMLElement | null; onPick: (stage: number) => void; onReady: () => void;
 }
 
 type V = [number, number, number];
@@ -43,7 +43,7 @@ function B({ p, s, m, r = 0.05, cast = true }: { p: V; s: V; m: keyof Mats; r?: 
 }
 
 /** One area: its plinth, its own materials (so it can dim alone) and its label. */
-function Area({ id, size, stage, onPick, still, lite, labelY, children }: { id: AreaId; size: [number, number]; stage: number | null; onPick: (n: number) => void; still: boolean; lite: boolean; labelY: number; children: React.ReactNode }) {
+function Area({ id, size, stage, onPick, still, getLabel, labelY, children }: { id: AreaId; size: [number, number]; stage: number | null; onPick: (n: number) => void; still: boolean; getLabel: WorldProps["getLabel"]; labelY: number; children: React.ReactNode }) {
   const index = AREAS.indexOf(id);
   const mats = useMemo(() => createMaterials(), []);
   const base = useMemo(() => Object.fromEntries(Object.entries(mats).map(([k, m]) => [k, { color: m.color.clone(), glow: m.emissiveIntensity }])), [mats]);
@@ -52,7 +52,15 @@ function Area({ id, size, stage, onPick, still, lite, labelY, children }: { id: 
   useEffect(() => () => Object.values(mats).forEach((m) => m.dispose()), [mats]);
   const on = stage === null || stage === index;
 
-  useFrame((_, dt) => {
+  const point = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame(({ camera, size: view }, dt) => {
+    // Labels are ordinary elements over the canvas, moved to follow their area.
+    const label = getLabel(index);
+    if (label) {
+      point.set(POS[id][0], labelY, POS[id][2]).project(camera);
+      label.style.transform = `translate(-50%, -50%) translate(${((point.x + 1) / 2) * view.width}px, ${((1 - point.y) / 2) * view.height}px)`;
+    }
     const k = still ? 1 : 1 - Math.pow(0.004, dt);
     Object.entries(mats).forEach(([name, m]) => {
       m.color.lerp(tmp.copy(base[name].color).multiplyScalar(on ? 1 : 0.45), k);
@@ -61,7 +69,6 @@ function Area({ id, size, stage, onPick, still, lite, labelY, children }: { id: 
     group.current!.position.y = THREE.MathUtils.lerp(group.current!.position.y, stage === index ? 0.25 : 0, k);
   });
 
-  const showLabel = stage === null || stage === index;
   return (
     <MatContext.Provider value={mats}>
       <group position={POS[id]}>
@@ -71,13 +78,6 @@ function Area({ id, size, stage, onPick, still, lite, labelY, children }: { id: 
           <B p={[0, -0.03, size[1] / 2 - 0.08]} s={[size[0] - 0.4, 0.04, 0.04]} m={stage === index ? "amber" : "edge"} cast={false} />
           {children}
         </group>
-        {showLabel && (
-          <Html position={[0, labelY, 0]} center zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
-            <span aria-hidden className="flex items-center gap-1.5 whitespace-nowrap rounded border border-white/15 bg-[#0d0f13]/90 px-2 py-1 font-mono text-[11px] uppercase tracking-wider text-white">
-              <b className="text-amber">0{index + 1}</b>{!(lite && stage === null) && STAGES[index].label}
-            </span>
-          </Html>
-        )}
       </group>
     </MatContext.Provider>
   );
@@ -327,9 +327,9 @@ function Redraw({ watch }: { watch: unknown[] }) {
   return null;
 }
 
-function World({ stage, decision, still, lite, drag, onPick, onReady }: Omit<WorldProps, "running">) {
+function World({ stage, decision, still, lite, drag, getLabel, onPick, onReady }: Omit<WorldProps, "running">) {
   useEffect(() => onReady(), [onReady]);
-  const area = { stage, still, lite, onPick };
+  const area = { stage, still, getLabel, onPick };
   return (
     <>
       <Rig stage={stage} still={still} drag={drag} lite={lite} />

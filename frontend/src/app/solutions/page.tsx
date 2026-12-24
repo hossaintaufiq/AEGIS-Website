@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { LinkButton } from "@/components/button";
-import { Shell } from "@/components/layout";
+import { Shell, wrap } from "@/components/layout";
 import { LOGIN_URL } from "@/config/app";
 import { Explorer } from "@/features/solutions/explorer";
 import { Industries } from "@/features/solutions/industries";
@@ -9,7 +9,6 @@ import { CaseStudy, Comparison } from "@/features/solutions/sections";
 
 export const metadata = { title: "Solutions", description: "See how your business stays protected: from the first suspicious signal to the final human decision." };
 
-const wrap = "mx-auto w-full max-w-[96rem] px-4 sm:px-8";
 const h2 = "max-w-4xl text-3xl font-semibold sm:text-5xl";
 
 const ADVANTAGES = [

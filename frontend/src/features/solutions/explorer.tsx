@@ -31,6 +31,8 @@ export function Explorer() {
   const focus = useRef(false);
   const drag = useRef(0);
   const touch = useRef<number | null>(null);
+  const labels = useRef<(HTMLElement | null)[]>([]);
+  const getLabel = useCallback((i: number) => labels.current[i] ?? null, []);
   const onReady = useCallback(() => setReady(true), []);
   const onFail = useCallback(() => { setReady(false); setView((v) => ({ ...v, gl: false })); }, []);
 
@@ -72,7 +74,14 @@ export function Explorer() {
           onPointerUp={() => { touch.current = null; }} onPointerCancel={() => { touch.current = null; }}
           role="img" aria-label={`3D model of a protected business. ${current ? `Showing: ${current.label}.` : "Showing all five areas."}`} style={{ touchAction: "pan-y" }}>
           <div className={cn("absolute inset-0 p-3 transition-opacity duration-700", ready && "pointer-events-none opacity-0")}><WorldDiagram active={stage} /></div>
-          {view.gl && <div className="absolute inset-0"><Guard onFail={onFail}><Scene stage={stage} decision={decision} still={view.still} lite={view.lite} running={visible} drag={drag} onPick={go} onReady={onReady} /></Guard></div>}
+          {view.gl && <div className="absolute inset-0"><Guard onFail={onFail}><Scene stage={stage} decision={decision} still={view.still} lite={view.lite} running={visible} drag={drag} getLabel={getLabel} onPick={go} onReady={onReady} /></Guard></div>}
+          <div aria-hidden className={cn("pointer-events-none absolute inset-0 overflow-hidden", !ready && "hidden")}>
+            {STAGES.map((s, i) => (
+              <span key={s.id} ref={(el) => { labels.current[i] = el; }} className={cn("absolute left-0 top-0 flex items-center gap-1.5 whitespace-nowrap rounded border border-white/15 bg-[#0d0f13]/90 px-2 py-1 font-mono text-[11px] uppercase tracking-wider text-white", stage !== null && stage !== i && "invisible")}>
+                <b className="text-amber">0{i + 1}</b><span className={cn(stage === null && "max-md:hidden")}>{s.label}</span>
+              </span>
+            ))}
+          </div>
           <p className="pointer-events-none absolute left-3 top-3 rounded border border-amber/60 bg-[#121418]/80 px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest text-amber">Simulated demonstration</p>
         </div>
 
