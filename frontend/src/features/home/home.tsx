@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { Architecture } from "./architecture";
 import { Capabilities } from "./capabilities";
 import { Preview } from "./preview";
-import { Wordmark } from "./wordmark";
+import { Wordmark } from "@/components/wordmark";
 
 const APPROACHES = [
   { name: "Alert-only tools", lead: "You are told. Then the work starts.", text: "Human teams receive alerts but must investigate them.", speed: "Waits for someone to dig in", owner: "Your team" },
