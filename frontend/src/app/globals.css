@@ -1,56 +1,62 @@
 @import "tailwindcss";
-@import "@fontsource-variable/archivo/wdth.css";
 
-/* Semantic tokens from the design. Components use these names only. */
+/* Design tokens. Components use these names only. */
 @theme inline {
   --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
   --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
   --color-line: var(--line);
+  --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-amber: var(--amber);
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-ember: var(--ember);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 :root {
-  color-scheme: light;
-  --bg: #e5e6e8;
-  --surface: #ffffff;
-  --ink: #1c1d21;
-  --ink-soft: #2b2d33;
-  --line: #d3d5d9;
-  --muted: #4a4d55;
-  --amber: #ffb100;
+  color-scheme: dark;
+  --bg: #08090b;
+  --bg-2: #101216;
+  --surface: #171a20;
+  --line: #292d35;
+  --fg: #f4f5f7;
+  --muted: #a1a7b3;
+  --amber: #ffb000;
+  --ember: #ff7900;
 }
 
 @layer base {
   * { border-color: var(--line); }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { letter-spacing: -0.025em; line-height: 1.12; text-wrap: balance; }
+  ::selection { background: var(--amber); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-::selection { background: var(--amber); color: var(--ink); }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.on-dark :focus-visible { outline-color: var(--amber); }
+
 .tabular { font-variant-numeric: tabular-nums; }
-
-/* The wide headline cut used across the design. */
-.display {
-  font-stretch: 125%;
-  font-weight: 650;
-  line-height: 1.02;
-  letter-spacing: -0.01em;
+.eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--amber); }
+/* Restrained technical grid, faded at the edges. */
+.tech-grid {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(60% 60% at 60% 50%, #000, transparent);
+  opacity: 0.45;
 }
-.notch { border-radius: 6px 32px 6px 6px; }
+.glow-amber { background: radial-gradient(50% 55% at 50% 50%, rgb(255 121 0 / 0.16), transparent 70%); }
+.plate { background: linear-gradient(180deg, var(--surface), var(--bg-2)); border: 1px solid var(--line); border-radius: 12px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04); }
 
+/* Staggered text reveal on load; content is never hidden if animation is off. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .fade { animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+  }
+}
+@keyframes rise { from { transform: translateY(18px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
 }

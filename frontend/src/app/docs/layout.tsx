@@ -1,21 +1,14 @@
-import Link from "next/link";
-import { DOCS } from "@/features/docs/content";
-import { SiteFooter, SiteHeader } from "@/features/marketing/site-chrome";
+import { Shell, wrap } from "@/components/layout";
+import { Sidebar } from "@/features/docs/sidebar";
+import { cn } from "@/lib/utils";
 
 export default function DocsLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen">
-      <SiteHeader />
-      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-8 px-4 py-10 sm:px-8 md:grid-cols-[14rem_minmax(0,1fr)]">
-        <nav aria-label="Documentation" className="md:sticky md:top-24 md:self-start">
-          <ul className="flex flex-wrap gap-1 md:flex-col">
-            <li><Link href="/docs" className="flex min-h-11 items-center rounded-md px-3 text-sm font-semibold hover:bg-surface">Documentation</Link></li>
-            {DOCS.map((d) => <li key={d.slug}><Link href={`/docs/${d.slug}`} className="flex min-h-11 items-center rounded-md px-3 text-sm text-muted hover:bg-surface hover:text-ink">{d.title}</Link></li>)}
-          </ul>
-        </nav>
-        <main id="main">{children}</main>
+    <Shell>
+      <div className={cn(wrap, "grid grid-cols-[minmax(0,1fr)] gap-10 py-10 lg:grid-cols-[15rem_minmax(0,1fr)]")}>
+        <Sidebar />
+        <div>{children}</div>
       </div>
-      <SiteFooter />
-    </div>
+    </Shell>
   );
 }

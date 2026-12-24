@@ -1,50 +1,56 @@
-import Link from "next/link";
-import { Cards, Page, Section } from "@/components/page";
-import { Button } from "@/components/button";
+import { LOGIN_URL } from "@/config/app";
+import { LinkButton } from "@/components/button";
+import { PageHero, Rows, Section, Shell } from "@/components/layout";
+import { TEAM, TRACTION } from "@/config/investors";
 
-export const metadata = { title: "For investors", description: "The problem, the first buyers, where AEGIS stands today and what it still has to prove." };
+export const metadata = { title: "Investors", description: "Vision, problem, first customers, differentiation, scope and roadmap for AEGIS." };
 
-const STAGES = [
-  { when: "Built", title: "Product demo", text: "Client and staff portals, approvals, policies, audit trail and simulated attacks." },
-  { when: "Building now", title: "Version one", text: "Login attacks and SQL injection attempts on a live site, with approved response." },
-  { when: "Later", title: "Wider coverage", text: "Cloud and identity connectors, more attack types and private installation." },
+function Placeholder({ text }: { text: string }) {
+  return <p className="max-w-2xl rounded-xl border border-dashed border-muted/60 p-6 text-muted"><span className="mr-2 font-mono text-xs uppercase text-amber">To be added</span>{text}</p>;
+}
+
+const ROADMAP = [
+  { when: "Built", title: "Product demo", text: "Client and staff views, approvals, policies, audit trail and simulated attacks.", width: "100%" },
+  { when: "Building now", title: "Version one", text: "Login attacks and SQL injection attempts on a live site, with approved response.", width: "45%" },
+  { when: "Later", title: "Wider coverage", text: "Cloud and identity connectors, more attack types and private deployment.", width: "8%" },
 ];
 
 export default function Investors() {
   return (
-    <Page title="Round-the-clock security shouldn't need a round-the-clock team" lead="AEGIS does the night shift's reading and hands a person one clear decision.">
-      <Section title="The problem" tone="white">
-        <Cards items={[
-          { title: "Too many alerts", text: "Teams receive more than they can investigate, and attacks do not wait for office hours." },
-          { title: "Automation is hard to trust", text: "One wrong automatic block can lock out real customers or stop the business." },
-          { title: "Someone must answer", text: "Boards and regulators want to know who decided what, and why." },
+    <Shell>
+      <PageHero eyebrow="Investors" title="Accountable autonomy is the product" lead="Our vision: defense that works at machine speed, in which a person still answers for every consequential action.">
+        <LinkButton href="/contact?type=investor" arrow>Start a conversation</LinkButton>
+        <LinkButton href={LOGIN_URL} variant="secondary">Launch Demo</LinkButton>
+      </PageHero>
+      <Section eyebrow="Market problem" title="Alerts outnumber the people who can read them" lead="Teams cannot investigate everything, attacks ignore office hours, and buyers are wary of software that acts on its own." >
+        <Rows items={[
+          { title: "Initial customers", text: "E-commerce platforms, financial institutions and enterprise technology teams that must explain the actions they take." },
+          { title: "Differentiation", text: "Human-governed autonomy: evidence on every claim, a named approver and a trail. Not automation for its own sake." },
+          { title: "Commercial model", text: "Intended as a subscription in three plans, with private deployment for larger organizations. Prices are not set." },
+          { title: "Initial scope", text: "Two attack types, login attacks and SQL injection, proven before anything broader is promised." },
         ]} />
       </Section>
-      <Section title="Our answer" tone="dark">
-        <Cards dark items={[
-          { title: "Who buys it first", text: "E-commerce platforms and banks. Attackers go after their logins and databases." },
-          { title: "Why approval is the product", text: "AEGIS does not ask you to hand control to an AI. Trust grows one signed decision at a time." },
-          { title: "Why start narrow", text: "Two attacks that are measured beat twenty that are promised." },
-        ]} />
-      </Section>
-      <Section title="Where we are">
-        <ol className="grid gap-4 md:grid-cols-3">
-          {STAGES.map((s, i) => (
-            <li key={s.title} className={`border-t-4 pt-4 ${i === 0 ? "border-ink" : i === 1 ? "border-amber" : "border-ink/25"}`}>
-              <p className="text-sm text-muted">{s.when}</p>
-              <h3 className="mt-1 text-xl font-semibold">{s.title}</h3>
-              <p className="mt-2 text-muted">{s.text}</p>
+      <Section alt eyebrow="Roadmap" title="Narrow first, then wider">
+        <ol className="space-y-8">
+          {ROADMAP.map((r) => (
+            <li key={r.title} className="reveal">
+              <div className="flex flex-wrap items-baseline justify-between gap-2"><h3 className="text-xl font-medium">{r.title}</h3><p className="font-mono text-xs uppercase text-muted">{r.when}</p></div>
+              <div className="mt-3 h-1 rounded bg-line" aria-hidden><div className="h-full rounded bg-amber" style={{ width: r.width }} /></div>
+              <p className="mt-3 text-muted">{r.text}</p>
             </li>
           ))}
         </ol>
+        <p className="mt-6 text-xs text-muted">Bars show order of work, not measured completion.</p>
       </Section>
-      <Section title="What we will show before asking you to believe it" tone="white">
-        <ul className="max-w-3xl divide-y divide-line border-y border-line">
-          {["Attacks caught and missed, on a written set of test cases", "False alarms on normal traffic", "Time from attack to a case a person can decide", "Proof that one client cannot see another's data", "Cost of the AI work per case"].map((p) => <li key={p} className="py-4">{p}</li>)}
-        </ul>
-        <p className="mt-6 max-w-2xl text-muted">No customers, revenue or performance results are claimed here. Team and funding details are shared on a call.</p>
-        <Button asChild size="lg" className="mt-8"><Link href="/contact">Book a call</Link></Button>
+      <Section eyebrow="Team" title="Who is building it">
+        {TEAM.length ? <ul className="border-t">{TEAM.map((t) => <li key={t.name} className="border-b py-5"><h3 className="text-lg font-medium">{t.name}</h3><p className="text-amber">{t.role}</p><p className="mt-1 text-muted">{t.background}</p></li>)}</ul>
+          : <Placeholder text="Founder and team details." />}
       </Section>
-    </Page>
+      <Section alt eyebrow="Verified traction" title="Only what can be checked">
+        {TRACTION.length ? <dl className="grid gap-8 md:grid-cols-3">{TRACTION.map((t) => <div key={t.detail}><dt className="text-4xl font-semibold">{t.metric}</dt><dd className="mt-2 text-muted">{t.detail}</dd></div>)}</dl>
+          : <Placeholder text="Test results, pilots and customer evidence. No customers, revenue or performance figures are claimed today." />}
+        <LinkButton href="/contact?type=investor" arrow className="mt-10">Contact us about investing</LinkButton>
+      </Section>
+    </Shell>
   );
 }
