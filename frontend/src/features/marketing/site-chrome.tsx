@@ -7,9 +7,9 @@ import { Logo } from "@/components/logo";
 import { COMPANY, CONTACT_EMAIL, LOGIN_URL } from "@/config/app";
 
 const LINKS = [
-  { href: "/#how", label: "How it works" },
-  { href: "/#why", label: "Why it's different" },
-  { href: "/#investors", label: "For investors" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/security", label: "Security" },
+  { href: "/investors", label: "For investors" },
   { href: "/docs", label: "Docs" },
 ];
 
