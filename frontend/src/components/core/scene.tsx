@@ -5,8 +5,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-/** `accent`, `dim`, `tone` and `lite` are optional; without them the core looks as it does elsewhere. */
-export interface SceneProps { active: number | null; spread: number; still: boolean; running: boolean; onReady: () => void; accent?: number; dim?: boolean; tone?: string; lite?: boolean }
+export interface SceneProps { active: number | null; spread: number; still: boolean; running: boolean; onReady: () => void }
 
 /** Soft studio reflections generated locally, so no image has to be downloaded. */
 function Studio() {
@@ -46,7 +45,7 @@ function Ticks({ radius, count }: { radius: number; count: number }) {
 }
 
 /** One machined layer: three curved plates with a bevel, an inner rail and engraving. */
-function Layer({ index, active, marked, dim, tone, still }: { index: number; active: boolean; marked: boolean; dim: boolean; tone: string; still: boolean }) {
+function Layer({ index, active }: { index: number; active: boolean }) {
   const outer = 2.45 - index * 0.39;
   const plate = useMemo(() => {
     const gap = 0.16, arc = (Math.PI * 2) / 3 - gap;
@@ -56,30 +55,18 @@ function Layer({ index, active, marked, dim, tone, still }: { index: number; act
     return new THREE.ExtrudeGeometry(shape, { depth: 0.08, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 2, curveSegments: 48 });
   }, [outer]);
   useEffect(() => () => plate.dispose(), [plate]);
-  const plates = useRef<(THREE.MeshStandardMaterial | null)[]>([]);
+  const material = useRef<THREE.MeshStandardMaterial>(null);
   const rail = useRef<THREE.MeshStandardMaterial>(null);
-  const colours = useMemo(() => ({ base: new THREE.Color("#333842"), dim: new THREE.Color("#121419"), tone: new THREE.Color() }), []);
   useFrame((_, dt) => {
-    const k = still ? 1 : 1 - Math.pow(0.001, dt);
-    colours.tone.set(tone);
-    plates.current.forEach((m, s) => {
-      if (!m) return;
-      // A marked layer lights all round; otherwise one segment shows the selection.
-      const glow = active ? (marked || s === 0 ? 0.55 : 0) : marked ? 0.3 : 0;
-      m.emissiveIntensity = THREE.MathUtils.lerp(m.emissiveIntensity, glow, k);
-      m.emissive.lerp(colours.tone, k);
-      m.color.lerp(dim && !active ? colours.dim : colours.base, k);
-    });
-    if (rail.current) {
-      rail.current.emissiveIntensity = THREE.MathUtils.lerp(rail.current.emissiveIntensity, active ? 2.4 : dim ? 0.05 : 0.25, k);
-      rail.current.emissive.lerp(active && tone !== "#ff8a00" ? colours.tone : colours.tone.set("#ffb000"), k);
-    }
+    const k = 1 - Math.pow(0.001, dt);
+    if (material.current) material.current.emissiveIntensity = THREE.MathUtils.lerp(material.current.emissiveIntensity, active ? 0.55 : 0, k);
+    if (rail.current) rail.current.emissiveIntensity = THREE.MathUtils.lerp(rail.current.emissiveIntensity, active ? 2.4 : 0.25, k);
   });
   return (
     <>
       {[0, 1, 2].map((s) => (
         <mesh key={s} geometry={plate} rotation-z={(s * Math.PI * 2) / 3 + index * 0.7}>
-          <meshStandardMaterial ref={(m) => { plates.current[s] = m; }} color="#333842" metalness={0.95} roughness={0.38 + index * 0.02} emissive="#ff8a00" emissiveIntensity={0} />
+          <meshStandardMaterial ref={s === 0 ? material : undefined} color="#333842" metalness={0.95} roughness={0.38 + index * 0.02} emissive="#ff8a00" emissiveIntensity={0} />
         </mesh>
       ))}
       <mesh position-z={0.05}>
@@ -91,10 +78,7 @@ function Layer({ index, active, marked, dim, tone, still }: { index: number; act
   );
 }
 
-function Core({ active, spread, still, onReady, accent, dim = false, tone = "#ff8a00" }: Omit<SceneProps, "running" | "lite">) {
-  const invalidate = useThree((s) => s.invalidate);
-  // When motion is off, frames are drawn only when something changes.
-  useEffect(() => { invalidate(); }, [active, spread, dim, tone, invalidate]);
+function Core({ active, spread, still, onReady }: Omit<SceneProps, "running">) {
   const root = useRef<THREE.Group>(null);
   const layers = useRef<(THREE.Group | null)[]>([]);
   const spin = useRef<(THREE.Group | null)[]>([]);
@@ -134,7 +118,7 @@ function Core({ active, spread, still, onReady, accent, dim = false, tone = "#ff
     <group ref={root}>
       {[0, 1, 2, 3, 4].map((i) => (
         <group key={i} ref={(el) => { layers.current[i] = el; }}>
-          <group ref={(el) => { spin.current[i] = el; }}><Layer index={i} active={active === i} marked={accent === i} dim={dim} tone={active === i ? tone : "#ff8a00"} still={still} /></group>
+          <group ref={(el) => { spin.current[i] = el; }}><Layer index={i} active={active === i} /></group>
         </group>
       ))}
       <mesh ref={heart}>
@@ -147,9 +131,9 @@ function Core({ active, spread, still, onReady, accent, dim = false, tone = "#ff
   );
 }
 
-export default function Scene({ running, still, lite, ...props }: SceneProps) {
+export default function Scene({ running, still, ...props }: SceneProps) {
   return (
-    <Canvas aria-hidden dpr={[1, lite ? 1.25 : 1.75]} camera={{ position: [0, 0, 8.4], fov: 38 }} gl={{ antialias: true, alpha: true }} frameloop={!running ? "never" : still ? "demand" : "always"} eventSource={typeof document === "undefined" ? undefined : document.body} eventPrefix="client">
+    <Canvas aria-hidden dpr={[1, 1.75]} camera={{ position: [0, 0, 8.4], fov: 38 }} gl={{ antialias: true, alpha: true }} frameloop={!running ? "never" : still ? "demand" : "always"} eventSource={typeof document === "undefined" ? undefined : document.body} eventPrefix="client">
       <Studio />
       <directionalLight position={[4, 5, 6]} intensity={1.6} />
       <directionalLight position={[-6, -2, 2]} intensity={0.9} color="#8fa3c8" />

@@ -15,11 +15,9 @@ class Guard extends Component<{ children: React.ReactNode; onFail: () => void },
 }
 
 /** The AEGIS Intelligence Core. 3D loads after the page is usable; the drawing stands in until then. */
-type Props = { active?: number | null; spread?: number; className?: string; accent?: number; dim?: boolean; tone?: string; fallback?: React.ReactNode };
-
-export function IntelligenceCore({ active = null, spread = 0, className, accent, dim, tone, fallback }: Props) {
+export function IntelligenceCore({ active = null, spread = 0, className }: { active?: number | null; spread?: number; className?: string }) {
   const box = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<{ gl: boolean; still: boolean; lite: boolean }>({ gl: false, still: false, lite: false });
+  const [mode, setMode] = useState<{ gl: boolean; still: boolean }>({ gl: false, still: false });
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
@@ -31,7 +29,7 @@ export function IntelligenceCore({ active = null, spread = 0, className, accent,
       if (!e.isIntersecting) return;
       const probe = document.createElement("canvas").getContext("webgl2");
       probe?.getExtension("WEBGL_lose_context")?.loseContext();
-      setMode((m) => m.gl ? m : { gl: !!probe, still: matchMedia("(prefers-reduced-motion: reduce)").matches, lite: matchMedia("(max-width: 767px)").matches });
+      setMode((m) => m.gl ? m : { gl: !!probe, still: matchMedia("(prefers-reduced-motion: reduce)").matches });
     }, { rootMargin: "100px" });
     io.observe(box.current!);
     return () => io.disconnect();
@@ -39,8 +37,8 @@ export function IntelligenceCore({ active = null, spread = 0, className, accent,
 
   return (
     <div ref={box} className={cn("relative aspect-square w-full", className)} role="img" aria-label="The AEGIS Intelligence Core: five metal layers around an amber centre">
-      <div className={cn("absolute inset-[6%] transition-opacity duration-700", ready && "opacity-0")}>{fallback ?? <CoreFallback active={active} spread={spread} />}</div>
-      {mode.gl && <div className="absolute inset-0"><Guard onFail={onFail}><Scene active={active} spread={spread} still={mode.still} lite={mode.lite && accent !== undefined} accent={accent} dim={dim} tone={tone} running={visible} onReady={onReady} /></Guard></div>}
+      <div className={cn("absolute inset-[6%] transition-opacity duration-700", ready && "opacity-0")}><CoreFallback active={active} spread={spread} /></div>
+      {mode.gl && <div className="absolute inset-0"><Guard onFail={onFail}><Scene active={active} spread={spread} still={mode.still} running={visible} onReady={onReady} /></Guard></div>}
     </div>
   );
 }
