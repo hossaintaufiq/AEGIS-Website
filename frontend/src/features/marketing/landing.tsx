@@ -4,6 +4,7 @@ import { ArrowDown, Plus } from "lucide-react";
 import { Button } from "@/components/button";
 import { AGENTS, type AgentKey } from "@/config/agents";
 import { CaseReplay } from "./case-replay";
+import { Hero } from "./hero";
 import { HeroStory } from "./hero-story";
 import { SiteFooter, SiteHeader } from "./site-chrome";
 import { LOGIN_URL } from "@/config/app";
@@ -61,7 +62,8 @@ export function Landing() {
     <div className="min-h-screen">
       <SiteHeader />
       <main id="main">
-        <HeroStory />
+        <Hero />
+        <div id="platform" className="scroll-mt-16"><HeroStory /></div>
 
         <section id="how" className={`${wrap} scroll-mt-20 py-20`}>
           <h2 className={h2}>From alarm to response</h2>

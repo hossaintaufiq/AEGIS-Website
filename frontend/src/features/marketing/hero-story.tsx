@@ -50,7 +50,7 @@ export function HeroStory() {
   const beat = "mx-auto flex min-h-[100svh] max-w-6xl items-end px-4 pb-20 sm:px-8 lg:items-center lg:pb-0";
 
   return (
-    <div ref={root} className="relative border-b border-line">
+    <div ref={root} id="walkthrough" className="relative scroll-mt-16 border-b border-line">
       <div className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden" aria-hidden>
         <div className="login-grid absolute inset-0" />
         <canvas ref={canvas} className="absolute inset-0 size-full" />
@@ -59,12 +59,8 @@ export function HeroStory() {
       <div className="relative -mt-[calc(100svh-4rem)]">
         <section data-stage="0" className={cn(beat, "min-h-[calc(100svh-4rem)]")}>
           <div className="max-w-xl">
-            <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight [text-shadow:0_2px_24px_#050914] sm:text-6xl lg:text-7xl">AI hunts the attack. You give the order.</h1>
-            <p className="mt-5 max-w-lg text-lg text-muted [text-shadow:0_1px_12px_#050914]">AEGIS is AI cyber defence that shows evidence for every finding and changes nothing without your approval.</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button asChild variant="primary" size="lg"><Link href={LOGIN_URL}>Try demo</Link></Button>
-              <Button asChild variant="outline" size="lg"><Link href="/docs">Read the docs</Link></Button>
-            </div>
+            <h2 className="text-4xl font-semibold leading-[1.05] tracking-tight [text-shadow:0_2px_24px_#050914] sm:text-6xl">AI hunts the attack. You give the order.</h2>
+            <p className="mt-5 max-w-lg text-lg text-muted [text-shadow:0_1px_12px_#050914]">AEGIS shows evidence for every finding and changes nothing without your approval.</p>
             <p className="mt-6 flex items-center gap-2 text-sm text-muted"><ChevronDown className="size-4 text-accent" aria-hidden />Scroll to watch an attack. Simulated.</p>
           </div>
         </section>
