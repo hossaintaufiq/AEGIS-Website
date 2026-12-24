@@ -1,0 +1,17 @@
+# AEGIS website
+
+The public landing page and documentation. The product is a separate app; "Try demo" and "Sign in" link to its login page.
+
+## Run
+
+    npm install
+    npm run dev
+
+## Deploy on Vercel
+
+Import the repository. Vercel detects Next.js, so no settings are needed.
+To point the demo links somewhere else, set `NEXT_PUBLIC_APP_URL` and redeploy.
+
+## Keep in step with the product
+
+`src/config/agents.ts` and `public/screens/` are copies taken from the product.
