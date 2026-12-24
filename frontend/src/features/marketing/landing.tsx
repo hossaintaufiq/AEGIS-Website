@@ -58,7 +58,7 @@ const FAQ = [
 
 export function Landing() {
   return (
-    <div className="cyber min-h-screen">
+    <div className="min-h-screen">
       <SiteHeader />
       <main id="main">
         <HeroStory />

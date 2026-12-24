@@ -27,16 +27,17 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
+/* The site is always dark. */
 :root {
   color-scheme: dark;
-  --bg: #080c14;
-  --surface: #0d1421;
-  --raised: #131d2e;
-  --line: #1f2d42;
-  --line-strong: #2d405c;
+  --bg: #050914;
+  --surface: #0a1120;
+  --raised: #111c30;
+  --line: #1b2a42;
+  --line-strong: #2b4266;
   --fg: #eef4fb;
-  --muted: #a3b2c6;
-  --dim: #7d8ea5;
+  --muted: #a9b9cf;
+  --dim: #8295ad;
   --accent: #4cc0ff;
   --accent-fg: #04121f;
   --accent-soft: rgba(76, 192, 255, 0.14);
@@ -55,6 +56,8 @@
 
 * { border-color: var(--line); }
 html, body { height: 100%; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   background: var(--bg);
   color: var(--fg);
@@ -80,25 +83,17 @@ body {
   mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent);
   opacity: 0.5;
 }
-/* The public landing page is always dark: the 3D scene needs a night background. */
-.cyber {
-  color-scheme: dark;
-  --bg: #050914;
-  --surface: #0a1120;
-  --raised: #111c30;
-  --line: #1b2a42;
-  --line-strong: #2b4266;
-  --fg: #eef4fb;
-  --muted: #a9b9cf;
-  --dim: #8295ad;
-  --accent: #4cc0ff;
-  --accent-fg: #04121f;
-  --accent-soft: rgba(76, 192, 255, 0.14);
-  --ok: #34d399;
-  --ok-soft: rgba(52, 211, 153, 0.14);
-  --warn: #f6c343;
-  --warn-soft: rgba(246, 195, 67, 0.14);
-  --crit: #ff6b78;
-  background: var(--bg);
-  color: var(--fg);
+/* Glass panels and glow from the design. */
+.panel {
+  background: linear-gradient(160deg, var(--raised), var(--surface));
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 0 24px rgba(76, 192, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
+.glow { box-shadow: 0 0 20px rgba(76, 192, 255, 0.45); }
+.hero-glow { background: radial-gradient(60% 50% at 50% 20%, rgba(76, 192, 255, 0.16), transparent 70%); }
+.sandbox-grid {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.float { animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-12px); } }
