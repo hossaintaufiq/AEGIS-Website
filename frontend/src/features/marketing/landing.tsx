@@ -1,246 +1,92 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, Plus } from "lucide-react";
+import { Bars } from "@/components/bars";
 import { Button } from "@/components/button";
-import { AGENTS, type AgentKey } from "@/config/agents";
-import { CaseReplay } from "./case-replay";
-import { Hero } from "./hero";
-import { HeroStory } from "./hero-story";
-import { Sandbox } from "./sandbox";
+import { LOGIN_BARS } from "@/features/demo/scenarios";
+import { HeroApproval } from "./approval-card";
+import { Layers } from "./layers";
 import { SiteFooter, SiteHeader } from "./site-chrome";
-import { CONTACT_EMAIL, LOGIN_URL } from "@/config/app";
 
 const wrap = "mx-auto max-w-6xl px-4 sm:px-8";
-const h2 = "text-3xl font-semibold tracking-tight sm:text-4xl";
-const lead = "mt-3 max-w-2xl text-base text-muted";
 
-const STEPS = [
-  { title: "Rules detect", text: "Fixed checks watch every event for known attack patterns. They give the same answer every time and cost no AI." },
-  { title: "Agents investigate", text: "Only after an alarm. They gather events, build the timeline and say what they do not know." },
-  { title: "Policy decides", text: "Plain code checks whether the proposed action is allowed and who has to approve it." },
-  { title: "A person approves", text: "Your team sees the evidence, the impact and the undo plan, then says yes or no." },
-  { title: "One executor acts", text: "The only part with permission to change anything. It re-checks the approval first." },
+const CHOICES = [
+  { title: "Alert tools tell you", text: "The alert joins a queue. Someone reads it in the morning and starts working out what happened.", verdict: "You have control, but you're late." },
+  { title: "Full automation acts for you", text: "It blocks whatever looks wrong, which can include real customers. Afterwards, nobody can say who decided.", verdict: "It's fast, but nobody answers for it." },
 ];
 
-const WORKERS: AgentKey[] = ["sentinel", "investigator", "guardian", "oracle", "pathfinder", "recovery", "vulncore"];
-
-const PROMISES = [
-  { title: "No evidence, no claim", text: "Every sentence in a case links to a real event. A report that cites an event that does not exist is rejected." },
-  { title: "No approval, no action", text: "Actions come from a fixed list. The AI cannot invent one, and it cannot run one." },
-  { title: "No shared data", text: "Each organization sees only its own workspace. Our staff need a time-limited, read-only session that you can see." },
-  { title: "No single point of failure for your site", text: "AEGIS reads copies of your events. It never sits in your traffic, so if it stops, your site keeps running." },
-];
-
-const FEATURES = [
-  { title: "Investigate", items: ["Incidents with cited evidence and competing explanations", "Event search and raw event view", "Ask AEGIS, with cited answers", "Threat intelligence and vulnerability lists", "Asset inventory and dependency graph"] },
-  { title: "Decide", items: ["Approval queue with impact and undo plan", "Two-person approval for high-impact actions", "Nobody can approve their own request", "Policy simulator", "Kill switch for all agent actions"] },
-  { title: "Run your team", items: ["Client admin, analyst, approver and auditor roles", "Audit log with CSV export", "Reports", "Integration setup and onboarding checklist", "API keys, webhooks and data retention settings"] },
-];
-
-const SOURCES = [
-  { name: "SDK or ingestion API", gives: "Logins, password resets, refunds, exports and other business events" },
-  { name: "Log shipper", gives: "Web server and application logs, through Fluent Bit or Vector" },
-  { name: "Cloud and identity, read-only", gives: "Audit logs and admin changes from your cloud and login provider" },
-  { name: "Security tools", gives: "Alerts from your firewall, endpoint protection or SIEM" },
-  { name: "Action permission, optional", gives: "A separate, narrow key to end sessions or block an IP. Off by default" },
-];
-
-const AUDIT = [
-  { time: "09:38", who: "Rule", what: "Alarm: many failures, then a success" },
-  { time: "09:39", who: "Investigator", what: "Evidence e_101, e_161 and e_162 attached" },
-  { time: "09:40", who: "Guardian", what: "Proposed blocking the address for one hour" },
-  { time: "09:42", who: "Approver", what: "Approved the block" },
-  { time: "09:42", who: "Executor", what: "Block applied and checked" },
-];
-
-const PLANS = [
-  { name: "Demo", price: "Free", text: "Portals, approvals, policies and four attack scenarios on simulated data.", available: true },
-  { name: "Live detection", price: "Not announced", text: "Stolen logins and website probing on a real website, with approved response.", available: false },
-  { name: "Private installation", price: "Not announced", text: "Runs inside your own network, with cloud and identity connectors.", available: false },
-];
-
-const STAGES = [
-  { when: "Working now", title: "Product demo", text: "Client and staff portals, approvals, policies, audit and four attack scenarios, on simulated data." },
-  { when: "In development", title: "Version 1: live detection", text: "Two attack types on a real website: stolen logins and website probing, with AI investigation and approved response." },
-  { when: "Planned", title: "Connect anyone", text: "Cloud and identity connectors, log shippers, vulnerability checks and private installation inside your own network." },
-];
-
-const FAQ = [
-  { q: "Is this a firewall?", a: "No. A firewall filters traffic as it arrives. AEGIS reads copies of your events, investigates what happened and proposes a response. It can ask your firewall to block an address after someone approves." },
-  { q: "Can the AI act on its own?", a: "Alerting your team is automatic. Anything that affects users or systems waits for approval, and the riskiest actions need two people." },
-  { q: "Can I use it today?", a: "You can use the demo, which runs on simulated data. Live protection is still being built." },
-  { q: "Which data do you never keep?", a: "Passwords, card numbers and session tokens. The design rejects or masks them as events arrive." },
+const REASONS = [
+  { title: "Who buys it first", text: "E-commerce platforms and banks. Attackers go after their logins and databases, and they have to explain every action they take." },
+  { title: "Why approval is the product", text: "Handing control to an AI is the hard sell in security. AEGIS doesn't ask for it. Trust grows one signed decision at a time." },
+  { title: "Where we start", text: "Version one handles two attacks: login attacks and SQL injection. We'd rather prove two than promise twenty." },
 ];
 
 export function Landing() {
   return (
-    <div className="min-h-screen">
+    <>
       <SiteHeader />
       <main id="main">
-        <Hero />
-        <div id="platform" className="scroll-mt-16"><HeroStory /></div>
+        <HeroApproval>
+          <h1 className="display text-[2.4rem] sm:text-[3.4rem]">Autonomous AI cyber defense. Always accountable.</h1>
+          <p className="mt-6 max-w-md text-lg text-muted">AEGIS agents watch, investigate and explain attacks around the clock. Nothing consequential happens until a named person approves it.</p>
+        </HeroApproval>
 
-        <section id="how" className={`${wrap} scroll-mt-20 py-20`}>
-          <h2 className={h2}>From alarm to response</h2>
-          <p className={lead}>AI does the reading and reasoning. Plain code and people hold the authority.</p>
-          <ol className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-5">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="bg-surface p-5">
-                <p className="tabular font-mono text-sm text-accent">{i + 1}</p>
-                <h3 className="mt-3 font-semibold">{s.title}</h3>
-                <p className="mt-2 text-sm text-muted">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section id="agents" className="scroll-mt-16 border-y border-line bg-surface">
-          <div className={`${wrap} py-20`}>
-            <h2 className={h2}>One coordinator, seven specialists</h2>
-            <p className={lead}>Each agent has one job, its own tools and limited permissions. They report to Command, which checks every report before the next step.</p>
-            <div className="mt-10 flex flex-col items-center">
-              <div className="w-full max-w-md rounded-2xl border border-accent bg-accent-soft p-5 text-center">
-                <h3 className="text-lg font-semibold">{AGENTS.command.name}</h3>
-                <p className="mt-1 text-sm text-muted">{AGENTS.command.description}</p>
-              </div>
-              <ArrowDown className="my-3 size-5 text-accent" aria-hidden />
-              <ul className="grid w-full gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {WORKERS.map((k) => (
-                  <li key={k} className="rounded-xl border border-line bg-bg p-4">
-                    <h3 className="font-semibold">{AGENTS[k].name}</h3>
-                    <p className="text-xs text-accent">{AGENTS[k].role}</p>
-                    <p className="mt-2 text-sm text-muted">{AGENTS[k].description}</p>
-                  </li>
-                ))}
-              </ul>
+        <section id="why" className="on-dark bg-ink py-20 text-white">
+          <div className={wrap}>
+            <h2 className="display max-w-3xl text-3xl sm:text-5xl">It&apos;s 3:12 am. Someone is trying stolen passwords on your store. What does your security do?</h2>
+            <div className="mt-12 grid gap-4 lg:grid-cols-[1fr_1fr_1.35fr]">
+              {CHOICES.map((c) => (
+                <article key={c.title} className="flex flex-col rounded bg-ink-soft p-6">
+                  <h3 className="text-xl font-semibold">{c.title}</h3>
+                  <p className="mt-3 text-white/75">{c.text}</p>
+                  <p className="mt-auto pt-12 font-semibold">{c.verdict}</p>
+                </article>
+              ))}
+              <article className="notch flex flex-col bg-amber p-6 text-ink">
+                <h3 className="display text-2xl">AEGIS asks you</h3>
+                <p className="mt-3">Agents have already investigated. The right person gets a plain summary, the evidence and one decision to make. Their name goes on it.</p>
+                <p className="mt-auto pt-12 font-bold">It works at machine speed, and a person stays in charge.</p>
+              </article>
             </div>
           </div>
         </section>
 
-        <section id="guarantee" className={`${wrap} scroll-mt-16 py-20`}>
-          <h2 className={h2}>What makes AEGIS different</h2>
-          <p className={lead}>Plenty of tools raise alarms, and AI can write a confident summary of anything. AEGIS is designed around four rules so you can check its work.</p>
-          <div className="mt-10 max-w-2xl"><CaseReplay /></div>
-          <dl className="mt-10 border-t border-line">
-            {PROMISES.map((p) => (
-              <div key={p.title} className="grid gap-2 border-b border-line py-6 md:grid-cols-[1fr_1.3fr] md:gap-8">
-                <dt className="text-xl font-semibold">{p.title}</dt>
-                <dd className="text-base text-muted">{p.text}</dd>
+        <section id="how" className="bg-surface"><Layers /></section>
+
+        <section className={`${wrap} grid items-center gap-12 py-20 lg:grid-cols-[1fr_1.4fr]`}>
+          <div>
+            <h2 className="display text-4xl sm:text-5xl">Stop an attack yourself</h2>
+            <p className="mt-5 max-w-sm text-muted">Pick a login attack or an SQL injection, follow the agents and make the call. The data is simulated and you don&apos;t need an account.</p>
+            <Button asChild size="lg" className="mt-6"><Link href="/demo">Try the demo</Link></Button>
+          </div>
+          <div className="notch overflow-hidden bg-surface shadow-2xl">
+            <p className="flex flex-wrap justify-between gap-2 bg-ink px-5 py-3 text-sm text-white"><span>Login attack on Sample Store</span><span className="text-amber">Waiting for approval</span></p>
+            <div className="p-5">
+              <Bars values={LOGIN_BARS} limit={10} label="Failed logins rising sharply above normal" className="h-32 border-b-0" />
+              <p className="mt-4 text-lg">Someone is testing stolen passwords against your customers&apos; accounts. Two of them worked.</p>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+                <p className="text-sm">Block 14 addresses and reset 2 passwords</p>
+                <Button asChild variant="amber"><Link href="/demo">Review and approve</Link></Button>
               </div>
-            ))}
-          </dl>
-        </section>
-
-        <section id="audit" className={`${wrap} scroll-mt-16 pb-20`}>
-          <h2 className={h2}>Audit trail</h2>
-          <p className={lead}>Who did what, and when. Every alarm, proposal, decision and action is recorded, and the demo lets you export the log as CSV.</p>
-          <ol className="panel mt-8 divide-y divide-line rounded-2xl">
-            {AUDIT.map((a) => (
-              <li key={a.what} className="grid gap-1 px-5 py-4 sm:grid-cols-[5rem_9rem_1fr]">
-                <span className="tabular font-mono text-sm text-accent">{a.time}</span>
-                <span className="font-semibold">{a.who}</span>
-                <span className="text-muted">{a.what}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-3 text-sm text-muted">Illustrative entries from a simulated case.</p>
-        </section>
-
-        <section id="features" className="scroll-mt-20 border-y border-line bg-surface">
-          <div className={`${wrap} py-20`}>
-            <h2 className={h2}>One place for your security team</h2>
-            <p className={lead}>Everything listed here works in the demo today, on simulated data.</p>
-            <Image src="/screens/client-approvals-dark.png" width={1440} height={900} sizes="(min-width: 1152px) 1090px, 100vw" alt="Approvals screen showing two proposed actions, each with its impact, undo plan and approve and reject buttons" className="mt-10 h-auto w-full rounded-xl border border-line-strong" />
-            <div className="mt-10 grid gap-8 md:grid-cols-3">
-              {FEATURES.map((g) => (
-                <div key={g.title}>
-                  <h3 className="text-lg font-semibold">{g.title}</h3>
-                  <ul className="mt-3 space-y-2 text-sm text-muted">{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
-                </div>
-              ))}
             </div>
           </div>
         </section>
 
-        <section id="connect" className={`${wrap} scroll-mt-20 py-20`}>
-          <h2 className={h2}>Connect it to what you already run</h2>
-          <p className={lead}>Add our SDK to your application, or let us integrate your systems with you. Access starts read-only. These connections are in development.</p>
-          <div className="mt-10 grid items-start gap-8 lg:grid-cols-2">
-            <ul className="divide-y divide-line border-y border-line">
-              {SOURCES.map((s) => (
-                <li key={s.name} className="py-4">
-                  <h3 className="font-semibold">{s.name}</h3>
-                  <p className="text-sm text-muted">{s.gives}</p>
-                </li>
-              ))}
-            </ul>
-            <figure className="overflow-hidden rounded-2xl border border-line bg-surface">
-              <figcaption className="border-b border-line px-5 py-3 text-sm text-muted">Proposed SDK call. Not published yet.</figcaption>
-              <pre tabIndex={0} className="scroll-thin overflow-x-auto p-5 font-mono text-xs leading-relaxed">{`aegis.track("login.failed", {
-  actor:  { user_id: "u_4821" },
-  source: { ip: request.ip, device_id },
-  target: { asset: "web-login" },
-});`}</pre>
-            </figure>
-          </div>
-          <Button asChild variant="outline" size="lg" className="mt-8"><Link href="/docs/connect">See the integration guide</Link></Button>
-        </section>
-
-        <section className="border-y border-line bg-surface">
-          <div className={`${wrap} py-20`}>
-            <h2 className={h2}>Where we are</h2>
-            <ol className="mt-10 grid gap-8 md:grid-cols-3">
-              {STAGES.map((s, i) => (
-                <li key={s.title} className={i === 0 ? "border-t-2 border-ok pt-4" : i === 1 ? "border-t-2 border-accent pt-4" : "border-t-2 border-line-strong pt-4"}>
-                  <p className="text-sm text-muted">{s.when}</p>
-                  <h3 className="mt-1 text-lg font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section id="pricing" className={`${wrap} scroll-mt-16 pt-20`}>
-          <h2 className={h2}>Pricing</h2>
-          <p className={lead}>The demo is free. Prices for live protection will be announced when it is ready.</p>
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
-            {PLANS.map((p) => (
-              <li key={p.name} className="panel flex flex-col rounded-2xl p-6">
-                <h3 className="text-lg font-semibold">{p.name}</h3>
-                <p className="mt-2 text-2xl font-semibold text-accent">{p.price}</p>
-                <p className="mb-6 mt-3 text-sm text-muted">{p.text}</p>
-                <Button asChild variant={p.available ? "primary" : "outline"} size="lg" className="mt-auto">
-                  <Link href={p.available ? LOGIN_URL : "#access"}>{p.available ? "Open the demo" : "Ask for access"}</Link>
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className={`${wrap} py-20`}>
-          <h2 className={h2}>Questions</h2>
-          <div className="mt-8 max-w-3xl border-t border-line">
-            {FAQ.map((f) => (
-              <details key={f.q} className="group border-b border-line">
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 font-medium">{f.q}<Plus className="size-4 shrink-0 text-accent transition-transform group-open:rotate-45" aria-hidden /></summary>
-                <p className="pb-5 text-sm text-muted">{f.a}</p>
-              </details>
-            ))}
-          </div>
-          <div id="access" className="panel mt-16 scroll-mt-24 rounded-2xl p-8 sm:p-12">
-            <h2 className={h2}>Request access</h2>
-            <p className={lead}>{CONTACT_EMAIL
-              ? "Tell us what you run and what you want to protect. Meanwhile, walk through a case in the demo."
-              : "Access requests are not open yet. You can walk through a case in the demo today."}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {CONTACT_EMAIL && <Button asChild variant="primary" size="lg"><a href={`mailto:${CONTACT_EMAIL}?subject=AEGIS%20access`}>Email us</a></Button>}
-              <Sandbox label="Explore the demo" variant="outline" />
+        <section id="investors" className="bg-surface py-20">
+          <div className={wrap}>
+            <h2 className="display max-w-3xl text-3xl sm:text-5xl">Round-the-clock security shouldn&apos;t need a round-the-clock team.</h2>
+            <div className="mt-12 grid gap-8 md:grid-cols-3">
+              {REASONS.map((r) => <div key={r.title}><h3 className="text-lg font-semibold">{r.title}</h3><p className="mt-2 text-muted">{r.text}</p></div>)}
+            </div>
+            <div className="notch mt-12 flex flex-col gap-6 bg-bg p-6 sm:flex-row sm:items-center sm:justify-between">
+              <dl className="grid gap-6 sm:grid-cols-2 sm:gap-16">
+                <div><dt className="text-sm text-muted">Today</dt><dd className="font-semibold">Product demo on simulated data</dd></div>
+                <div><dt className="text-sm text-muted">Next proof</dt><dd className="font-semibold">Measured results on a live site</dd></div>
+              </dl>
+              <Button asChild size="lg"><Link href="/contact">Book a call</Link></Button>
             </div>
           </div>
         </section>
       </main>
       <SiteFooter />
-    </div>
+    </>
   );
 }

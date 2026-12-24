@@ -3,5 +3,7 @@ const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://frontend-umber-delt
 
 export const LOGIN_URL = `${APP_URL}/login`;
 
-/** Address for access requests. Set NEXT_PUBLIC_CONTACT_EMAIL; while it is empty the page says requests are not open. */
+/** Company details. Each one is optional: while it is empty the site leaves it out or says so. */
+export const COMPANY = process.env.NEXT_PUBLIC_COMPANY_NAME || "";
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
+export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL || "";
