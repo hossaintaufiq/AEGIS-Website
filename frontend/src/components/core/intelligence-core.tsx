@@ -36,7 +36,7 @@ export function IntelligenceCore({ active = null, spread = 0, className }: { act
   }, []);
 
   return (
-    <div ref={box} className={cn("relative aspect-square w-full", className)} role="img" aria-label="The AEGIS Intelligence Core: five metal layers around an amber centre">
+    <div ref={box} className={cn("relative aspect-square w-full", className)} role="img" aria-label="The AEGIS Intelligence Core: five graphite rings around a green centre">
       <div className={cn("absolute inset-[6%] transition-opacity duration-700", ready && "opacity-0")}><CoreFallback active={active} spread={spread} /></div>
       {mode.gl && <div className="absolute inset-0"><Guard onFail={onFail}><Scene active={active} spread={spread} still={mode.still} running={visible} onReady={onReady} /></Guard></div>}
     </div>

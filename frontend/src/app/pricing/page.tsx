@@ -19,8 +19,8 @@ export default function Pricing() {
       <Section title="Choose by how you work">
         <ul className="grid border-y lg:grid-cols-3">
           {PLANS.map((p) => (
-            <li key={p.name} className={cn("flex flex-col border-b p-8 last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0", p.recommended && "relative rounded-xl border border-amber bg-surface lg:-my-4")}>
-              <p className={cn("font-mono text-xs uppercase tracking-widest", p.recommended ? "text-amber" : "text-muted")}>{p.recommended ? "Recommended" : "Plan"}</p>
+            <li key={p.name} className={cn("flex flex-col border-b p-8 last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0", p.recommended && "relative rounded-xl border border-accent bg-surface lg:-my-4")}>
+              <p className={cn("font-mono text-xs uppercase tracking-widest", p.recommended ? "text-accent" : "text-muted")}>{p.recommended ? "Recommended" : "Plan"}</p>
               <h3 className="mt-3 text-2xl font-semibold">{p.name}</h3>
               <p className="mt-4 text-xl">{p.price}</p>
               <p className="mb-8 mt-4 text-muted">{p.forWho}</p>

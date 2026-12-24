@@ -6,10 +6,10 @@
   --color-bg-2: var(--bg-2);
   --color-surface: var(--surface);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
-  --color-amber: var(--amber);
-  --color-ember: var(--ember);
+  --color-accent: var(--accent);
   --color-panel: var(--panel);
   --color-deep: var(--deep);
   --font-pixel: var(--font-pixel-face), ui-monospace, monospace;
@@ -19,44 +19,19 @@
 
 :root {
   color-scheme: dark;
-  --bg: #08090b;
-  --bg-2: #101216;
-  --surface: #171a20;
-  --line: #292d35;
-  --fg: #f4f5f7;
-  --muted: #a1a7b3;
-  --amber: #ffb000;
-  --ember: #ff7900;
-  --panel: #15181d;
-  --deep: #0d0f13;
-  --amber-hi: #ffc54d;
-  --amber-mid: #e09400;
-  --amber-lo: #a86e00;
-  --warm: #1c1710;
-}
-
-/* Hacker theme: green on black. Token names are shared with the default theme; "amber" is the accent. */
-:root[data-theme="matrix"] {
-  --bg: #05070a;
-  --bg-2: #0a0d0f;
-  --surface: #0f1513;
-  --line: #1b2b24;
-  --fg: #e8f0ec;
-  --muted: #9aa8a2;
-  --amber: #00ff9c;
-  --ember: #2dd4bf;
-  --panel: #0a0d0f;
-  --deep: #05070a;
-  --amber-hi: #5cffc0;
-  --amber-mid: #00c97b;
-  --amber-lo: #008f58;
-  --warm: #06170f;
-}
-:root[data-theme="matrix"] :is(h1, h2, h3) { font-family: var(--font-mono); text-shadow: 0 0 18px color-mix(in srgb, var(--amber) 35%, transparent); }
-/* Terminal scanlines over the whole page. */
-:root[data-theme="matrix"] body::after {
-  content: ""; position: fixed; inset: 0; z-index: 70; pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgb(0 255 156 / 0.035) 0 1px, transparent 1px 3px);
+  --bg: #000;
+  --bg-2: #0a0a0a;
+  --surface: #111312;
+  --line: #1f2321;
+  --line-strong: #343a37;
+  --fg: #ededed;
+  --muted: #a1a5a3;
+  --accent: #00e58f;
+  --accent-hi: #6cffc4;
+  --accent-mid: #00b873;
+  --accent-lo: #007d4f;
+  --panel: #0c0d0d;
+  --deep: #050505;
 }
 
 @layer base {
@@ -64,21 +39,25 @@
   html { scroll-behavior: smooth; }
   body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   h1, h2, h3 { letter-spacing: -0.025em; line-height: 1.12; text-wrap: balance; }
-  ::selection { background: var(--amber); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  ::selection { background: var(--accent); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 
 .tabular { font-variant-numeric: tabular-nums; }
-.eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--amber); }
+/* Large, light, tightly set headings. */
+h1, h2, h3 { font-weight: 500; }
+h1, h2 { letter-spacing: -0.05em; }
+
+.eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
 /* Restrained technical grid, faded at the edges. */
 .tech-grid {
   background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background-size: 72px 72px;
   mask-image: radial-gradient(60% 60% at 60% 50%, #000, transparent);
   opacity: 0.45;
 }
-.glow-amber { background: radial-gradient(50% 55% at 50% 50%, color-mix(in srgb, var(--ember) 16%, transparent), transparent 70%); }
-.plate { background: linear-gradient(180deg, var(--surface), var(--bg-2)); border: 1px solid var(--line); border-radius: 12px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04); }
+.glow-accent { background: radial-gradient(50% 55% at 50% 50%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%); }
+.plate { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04); }
 
 /* Staggered text reveal on load; content is never hidden if animation is off. */
 @media (prefers-reduced-motion: no-preference) {
@@ -88,8 +67,21 @@
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .draw { stroke-dasharray: 1; animation: draw 1.6s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+  .signal { stroke-dasharray: 14 100; stroke-dashoffset: 14; animation: signal 2.8s linear infinite backwards; }
+  .flow { animation: flow 1.2s linear infinite; }
+  .turn { transform-box: fill-box; transform-origin: center; animation: turn 24s linear infinite; }
+  .tick { stroke-dasharray: 1; animation: draw 3.2s ease-in-out infinite; }
+}
+.signal { stroke-dasharray: 0 100; }
+@media (prefers-reduced-motion: no-preference) { .signal { stroke-dasharray: 14 100; } }
+@keyframes draw { from { stroke-dashoffset: 1; } 45%, to { stroke-dashoffset: 0; } }
+@keyframes signal { to { stroke-dashoffset: -100; } }
+@keyframes flow { to { stroke-dashoffset: -18; } }
+@keyframes turn { to { transform: rotate(360deg); } }
 @keyframes rise { from { transform: translateY(18px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+  *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
 }

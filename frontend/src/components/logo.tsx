@@ -2,7 +2,7 @@
 export function Logo() {
   return (
     <span className="font-pixel text-sm">
-      AEGIS<span className="text-amber">_</span>
+      AEGIS<span className="text-accent">_</span>
     </span>
   );
 }

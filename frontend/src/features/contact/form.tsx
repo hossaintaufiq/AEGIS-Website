@@ -7,7 +7,7 @@ import { BOOKING_URL, CONTACT_EMAIL } from "@/config/app";
 
 const TYPES = { product: "Product enquiry", enterprise: "Enterprise enquiry", investor: "Investor conversation", demo: "Demo request" } as const;
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
-const field = "mt-2 w-full rounded-lg border border-muted/60 bg-bg px-4 aria-[invalid=true]:border-amber";
+const field = "mt-2 w-full rounded-lg border border-muted/60 bg-bg px-4 aria-[invalid=true]:border-accent";
 
 /** There is no server to send to, so this prepares an email that the visitor sends themselves. */
 export function ContactForm() {
@@ -39,7 +39,7 @@ export function ContactForm() {
     <div>
       <label htmlFor={key} className="text-sm font-medium">{label}</label>
       <input id={key} name={key} type={type} autoComplete={auto} value={data[key]} onChange={set(key)} maxLength={120} aria-invalid={key in errors} aria-describedby={key in errors ? `${key}-error` : undefined} className={`${field} min-h-12`} />
-      {key in errors && <p id={`${key}-error`} className="mt-1 text-sm text-amber">{errors[key as "name"]}</p>}
+      {key in errors && <p id={`${key}-error`} className="mt-1 text-sm text-accent">{errors[key as "name"]}</p>}
     </div>
   );
 
@@ -55,14 +55,14 @@ export function ContactForm() {
         <div>
           <label htmlFor="message" className="text-sm font-medium">Message</label>
           <textarea id="message" name="message" rows={5} maxLength={2000} value={data.message} onChange={set("message")} aria-invalid={"message" in errors} aria-describedby={errors.message ? "message-error" : undefined} className={`${field} py-3`} />
-          {errors.message && <p id="message-error" className="mt-1 text-sm text-amber">{errors.message}</p>}
+          {errors.message && <p id="message-error" className="mt-1 text-sm text-accent">{errors.message}</p>}
         </div>
         <Button type="submit" size="lg">{CONTACT_EMAIL ? "Open in my email app" : "Prepare my message"}</Button>
         <p className="text-sm text-muted">This website does not send or store your message.</p>
       </form>
       <div role="status">
         {draft && (
-          <div className="mt-6 rounded-lg border border-amber p-5">
+          <div className="mt-6 rounded-lg border border-accent p-5">
             <p className="font-medium">{draft.href ? "Your message has not been sent yet." : "Not sent: contact by email is not set up yet."}</p>
             <p className="mt-1 text-sm text-muted">{draft.href ? "Send it from your email app. If nothing opened, copy it below." : "You can copy your message and keep it."}</p>
             <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap rounded-md bg-bg p-3 font-mono text-xs" tabIndex={0}>{draft.text}</pre>

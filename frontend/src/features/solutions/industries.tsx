@@ -36,7 +36,7 @@ export function Industries() {
       <div role="tablist" aria-label="Industries" onKeyDown={key} className="grid gap-3 sm:grid-cols-3">
         {SEGMENTS.map((s, i) => (
           <button key={s.id} id={s.id} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" aria-selected={at === i} aria-controls={`${s.id}-panel`} tabIndex={at === i ? 0 : -1} onClick={() => setAt(i)}
-            className={cn("scroll-mt-24 rounded-lg border p-3 text-left transition-colors", at === i ? "border-amber bg-white/[0.07]" : "border-white/10 hover:border-white/30")}>
+            className={cn("scroll-mt-24 rounded-lg border p-3 text-left transition-colors", at === i ? "border-accent bg-white/[0.07]" : "border-white/10 hover:border-white/30")}>
             <span className={cn("hidden transition-opacity sm:block", at !== i && "opacity-50")}><IndustryScene id={s.id} /></span>
             <span className="block px-1 font-medium">{s.name}</span>
           </button>
@@ -49,7 +49,7 @@ export function Industries() {
             <dl className="divide-y divide-white/10">
               {[["What needs protection", s.protect], ["Example suspicious activity", s.activity], ["How AEGIS assists", s.assist], ["Where human approval fits", s.approval]].map(([t, d], n) => (
                 <div key={t} className="grid gap-1 py-4 md:grid-cols-[14rem_1fr]">
-                  <dt className={cn("text-sm", n === 3 ? "text-amber" : "text-muted")}>{t}</dt><dd>{d}</dd>
+                  <dt className={cn("text-sm", n === 3 ? "text-accent" : "text-muted")}>{t}</dt><dd>{d}</dd>
                 </div>
               ))}
             </dl>

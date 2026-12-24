@@ -13,9 +13,9 @@ export function CaseStudy() {
     <ol className="mt-12 grid lg:grid-cols-5">
       {STORY.map((s) => (
         <li key={s.title} className="relative border-l border-white/20 pb-10 pl-6 last:pb-0 lg:border-l-0 lg:border-t lg:pb-0 lg:pl-0 lg:pr-6 lg:pt-7">
-          <span aria-hidden className={cn("absolute -left-[7px] top-1 size-3.5 rotate-45 border lg:-top-[7px] lg:left-0", s.tone === "red" ? "border-[#ff4d4d] bg-[#ff4d4d]" : s.tone === "amber" ? "border-amber bg-amber" : "border-white/50 bg-bg-2")} />
+          <span aria-hidden className={cn("absolute -left-[7px] top-1 size-3.5 rotate-45 border lg:-top-[7px] lg:left-0", s.tone === "red" ? "border-[#ff4d4d] bg-[#ff4d4d]" : s.tone === "amber" ? "border-accent bg-accent" : "border-white/50 bg-bg-2")} />
           <p className="tabular font-mono text-xs text-muted">{s.time} am</p>
-          <h3 className={cn("mt-2 text-lg font-semibold", s.tone === "amber" && "text-amber")}>{s.title}</h3>
+          <h3 className={cn("mt-2 text-lg font-semibold", s.tone === "amber" && "text-accent")}>{s.title}</h3>
           <p className="mt-2 text-sm text-muted">{s.text}</p>
         </li>
       ))}
@@ -26,7 +26,7 @@ export function CaseStudy() {
 const PATHS = [
   { name: "Alert-only tools", steps: ["Signal", "Alert", "Waiting for someone", "Manual investigation"], note: "A person is in control, but starts from nothing.", tone: "text-muted" },
   { name: "Unrestricted automation", steps: ["Signal", "Automatic action"], note: "Fast, but no person owns what was done.", tone: "text-muted" },
-  { name: "AEGIS", steps: ["Signal", "Investigation", "Explanation", "Your decision", "Action", "Record"], note: "The work is done before you are asked. The decision stays yours.", tone: "text-amber" },
+  { name: "AEGIS", steps: ["Signal", "Investigation", "Explanation", "Your decision", "Action", "Record"], note: "The work is done before you are asked. The decision stays yours.", tone: "text-accent" },
 ];
 
 export function Comparison() {
@@ -39,8 +39,8 @@ export function Comparison() {
             <ol className="flex flex-wrap items-center gap-y-2" aria-label={`${p.name}: what happens`}>
               {p.steps.map((s, i) => (
                 <li key={s} className="flex items-center">
-                  {i > 0 && <span aria-hidden className={cn("h-px w-3 sm:w-6", p.name === "AEGIS" ? "bg-amber" : "bg-white/25")} />}
-                  <span className={cn("rounded-sm border px-2.5 py-1.5 text-xs sm:text-sm", s === "Your decision" ? "border-amber bg-amber font-semibold text-bg" : s === "Waiting for someone" ? "border-dashed border-white/40 text-muted" : "border-white/20")}>{s}</span>
+                  {i > 0 && <span aria-hidden className={cn("h-px w-3 sm:w-6", p.name === "AEGIS" ? "bg-accent" : "bg-white/25")} />}
+                  <span className={cn("rounded-sm border px-2.5 py-1.5 text-xs sm:text-sm", s === "Your decision" ? "border-accent bg-accent font-semibold text-bg" : s === "Waiting for someone" ? "border-dashed border-white/40 text-muted" : "border-white/20")}>{s}</span>
                 </li>
               ))}
             </ol>

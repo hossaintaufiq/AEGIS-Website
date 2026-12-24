@@ -29,7 +29,7 @@ export default function Platform() {
             {STAGES.map((s, i) => (
               <li key={s.name} className="grid gap-1 border-b py-4 sm:grid-cols-[3rem_9rem_1fr]">
                 <span className="tabular font-mono text-sm text-muted">{i + 1}</span>
-                <h3 className={cn("font-medium", s.by === "You" && "text-amber")}>{s.name}</h3>
+                <h3 className={cn("font-medium", s.by === "You" && "text-accent")}>{s.name}</h3>
                 <p className="text-muted">{s.output}</p>
               </li>
             ))}
@@ -43,7 +43,7 @@ export default function Platform() {
             <div key={a.who} className="reveal border-b py-8 last:border-b-0 lg:border-b-0 lg:px-8 lg:first:pl-0">
               <h3 className="text-xl font-semibold">{a.who}</h3>
               <ul className="mt-5 space-y-3 text-muted">{a.can.map((c) => <li key={c}>{c}</li>)}</ul>
-              <p className="mt-6 border-t pt-4 text-sm text-amber">{a.cannot}</p>
+              <p className="mt-6 border-t pt-4 text-sm text-accent">{a.cannot}</p>
             </div>
           ))}
         </div>

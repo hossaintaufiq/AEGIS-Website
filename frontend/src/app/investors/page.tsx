@@ -6,7 +6,7 @@ import { TEAM, TRACTION } from "@/config/investors";
 export const metadata = { title: "Investors", description: "Vision, problem, first customers, differentiation, scope and roadmap for AEGIS." };
 
 function Placeholder({ text }: { text: string }) {
-  return <p className="max-w-2xl rounded-xl border border-dashed border-muted/60 p-6 text-muted"><span className="mr-2 font-mono text-xs uppercase text-amber">To be added</span>{text}</p>;
+  return <p className="max-w-2xl rounded-xl border border-dashed border-muted/60 p-6 text-muted"><span className="mr-2 font-mono text-xs uppercase text-accent">To be added</span>{text}</p>;
 }
 
 const ROADMAP = [
@@ -35,7 +35,7 @@ export default function Investors() {
           {ROADMAP.map((r) => (
             <li key={r.title} className="reveal">
               <div className="flex flex-wrap items-baseline justify-between gap-2"><h3 className="text-xl font-medium">{r.title}</h3><p className="font-mono text-xs uppercase text-muted">{r.when}</p></div>
-              <div className="mt-3 h-1 rounded bg-line" aria-hidden><div className="h-full rounded bg-amber" style={{ width: r.width }} /></div>
+              <div className="mt-3 h-1 rounded bg-line" aria-hidden><div className="h-full rounded bg-accent" style={{ width: r.width }} /></div>
               <p className="mt-3 text-muted">{r.text}</p>
             </li>
           ))}
@@ -43,7 +43,7 @@ export default function Investors() {
         <p className="mt-6 text-xs text-muted">Bars show order of work, not measured completion.</p>
       </Section>
       <Section eyebrow="Team" title="Who is building it">
-        {TEAM.length ? <ul className="border-t">{TEAM.map((t) => <li key={t.name} className="border-b py-5"><h3 className="text-lg font-medium">{t.name}</h3><p className="text-amber">{t.role}</p><p className="mt-1 text-muted">{t.background}</p></li>)}</ul>
+        {TEAM.length ? <ul className="border-t">{TEAM.map((t) => <li key={t.name} className="border-b py-5"><h3 className="text-lg font-medium">{t.name}</h3><p className="text-accent">{t.role}</p><p className="mt-1 text-muted">{t.background}</p></li>)}</ul>
           : <Placeholder text="Founder and team details." />}
       </Section>
       <Section alt eyebrow="Verified traction" title="Only what can be checked">

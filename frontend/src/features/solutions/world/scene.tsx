@@ -4,8 +4,6 @@ import { ContactShadows, RoundedBox } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { createContext, useContext, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { SCENE, type Theme } from "@/config/theme";
-import { useTheme } from "@/lib/theme";
 import { AREAS, type AreaId, type Decision } from "./stages";
 
 export interface WorldProps {
@@ -19,17 +17,17 @@ const POS: Record<AreaId, V> = { business: [0, 0, 0], threat: [-4.7, 0, 5.2], ag
 const VIEWS: { at: V; span: number }[] = [
   { at: [0, 0.6, 0], span: 10 }, { at: [-2.5, 0.4, 2.8], span: 11 }, { at: [-3.2, 0.6, -2], span: 11.5 }, { at: [4.3, 0.8, 1.2], span: 9 }, { at: [4.5, 0.8, -2.2], span: 11 },
 ];
-const OVERVIEW = { at: [0, 0.2, -0.3] as V, span: 18.5 };
+const OVERVIEW = { at: [0, 0.2, -0.3] as V, span: 20.5 };
 
-function createMaterials(theme: Theme) {
+function createMaterials() {
   const std = (color: string, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.35, ...o });
   return {
-    base: std("#3a404b", { roughness: 0.8, metalness: 0.2 }),
-    edge: std("#5c6370", { metalness: 0.85, roughness: 0.35 }),
-    titanium: std("#9aa1ad", { metalness: 0.8, roughness: 0.38 }),
-    dark: std("#3b414d", { metalness: 0.3 }),
-    glass: std("#8fa0b8", { transparent: true, opacity: 0.28, roughness: 0.08, metalness: 0.2, depthWrite: false }),
-    amber: std(SCENE[theme].accent, { emissive: SCENE[theme].glow, emissiveIntensity: 0.9 }),
+    base: std("#2b2e31", { roughness: 0.8, metalness: 0.2 }),
+    edge: std("#55595e", { metalness: 0.85, roughness: 0.35 }),
+    titanium: std("#a2a6aa", { metalness: 0.8, roughness: 0.38 }),
+    dark: std("#303336", { metalness: 0.3 }),
+    glass: std("#9fb5ac", { transparent: true, opacity: 0.28, roughness: 0.08, metalness: 0.2, depthWrite: false }),
+    amber: std("#00e58f", { emissive: "#00a868", emissiveIntensity: 0.9 }),
     red: std("#ff4d4d", { emissive: "#e01e2f", emissiveIntensity: 1.1 }),
     white: std("#f4f5f7", { emissive: "#c8ccd4", emissiveIntensity: 0.35 }),
   };
@@ -47,8 +45,7 @@ function B({ p, s, m, r = 0.05, cast = true }: { p: V; s: V; m: keyof Mats; r?: 
 /** One area: its plinth, its own materials (so it can dim alone) and its label. */
 function Area({ id, size, stage, onPick, still, getLabel, labelY, children }: { id: AreaId; size: [number, number]; stage: number | null; onPick: (n: number) => void; still: boolean; getLabel: WorldProps["getLabel"]; labelY: number; children: React.ReactNode }) {
   const index = AREAS.indexOf(id);
-  const theme = useTheme();
-  const mats = useMemo(() => createMaterials(theme), [theme]);
+  const mats = useMemo(() => createMaterials(), []);
   const base = useMemo(() => Object.fromEntries(Object.entries(mats).map(([k, m]) => [k, { color: m.color.clone(), glow: m.emissiveIntensity }])), [mats]);
   const tmp = useMemo(() => new THREE.Color(), []);
   const group = useRef<THREE.Group>(null);
@@ -282,8 +279,7 @@ function Record({ decision, stage, still }: { decision: Decision; stage: number 
 
 /** Raised walkways joining the areas, in the order the story travels. */
 function Walkways({ stage }: { stage: number | null }) {
-  const theme = useTheme();
-  const mats = useMemo(() => createMaterials(theme), [theme]);
+  const mats = useMemo(() => createMaterials(), []);
   useEffect(() => () => Object.values(mats).forEach((m) => m.dispose()), [mats]);
   const links: [AreaId, AreaId][] = [["threat", "business"], ["business", "agents"], ["agents", "human"], ["human", "record"]];
   return (
@@ -333,15 +329,14 @@ function Redraw({ watch }: { watch: unknown[] }) {
 
 function World({ stage, decision, still, lite, drag, getLabel, onPick, onReady }: Omit<WorldProps, "running">) {
   useEffect(() => onReady(), [onReady]);
-  const theme = useTheme();
   const area = { stage, still, getLabel, onPick };
   return (
     <>
       <Rig stage={stage} still={still} drag={drag} lite={lite} />
-      <Redraw watch={[stage, decision, theme]} />
-      <hemisphereLight args={["#d5def0", "#2a2e36", 1.7]} />
-      <directionalLight position={[7, 14, 9]} intensity={2.1} color="#fff1dc" castShadow shadow-mapSize={lite ? [512, 512] : [2048, 2048]} shadow-camera-left={-13} shadow-camera-right={13} shadow-camera-top={13} shadow-camera-bottom={-13} shadow-bias={-0.0006} />
-      <directionalLight position={[-9, 5, -6]} intensity={0.7} color="#7f97c4" />
+      <Redraw watch={[stage, decision]} />
+      <hemisphereLight args={["#e6ece9", "#1c1f1e", 1.6]} />
+      <directionalLight position={[7, 14, 9]} intensity={2.1} color="#ffffff" castShadow shadow-mapSize={lite ? [512, 512] : [2048, 2048]} shadow-camera-left={-13} shadow-camera-right={13} shadow-camera-top={13} shadow-camera-bottom={-13} shadow-bias={-0.0006} />
+      <directionalLight position={[-9, 5, -6]} intensity={0.7} color="#8fbfaa" />
       <Walkways stage={stage} />
       <Area id="business" size={[4.4, 3.4]} labelY={3} {...area}><Business still={still} /></Area>
       <Area id="threat" size={[2.6, 2.4]} labelY={3.1} {...area}><Threat decision={decision} stage={stage} still={still} /></Area>
