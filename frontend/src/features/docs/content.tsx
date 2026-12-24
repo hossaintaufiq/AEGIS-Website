@@ -6,16 +6,16 @@ import { LOGIN_URL } from "@/config/app";
 export interface Doc { slug: string; title: string; summary: string; body: ReactNode }
 
 const Table = ({ head, rows }: { head: string[]; rows: string[][] }) => (
-  <div tabIndex={0} className="scroll-thin overflow-x-auto">
+  <div tabIndex={0} className="overflow-x-auto">
     <table className="w-full min-w-md text-left">
-      <thead><tr>{head.map((h) => <th key={h} className="border-b border-line-strong py-2 pr-4 font-semibold text-fg">{h}</th>)}</tr></thead>
+      <thead><tr>{head.map((h) => <th key={h} className="border-b border-ink/40 py-2 pr-4 font-semibold text-ink">{h}</th>)}</tr></thead>
       <tbody>{rows.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className="border-b border-line py-2 pr-4 align-top">{c}</td>)}</tr>)}</tbody>
     </table>
   </div>
 );
-const Code = ({ children }: { children: string }) => <pre tabIndex={0} className="scroll-thin overflow-x-auto rounded-xl border border-line bg-surface p-4 font-mono text-xs leading-relaxed text-fg">{children}</pre>;
-const Note = ({ children }: { children: ReactNode }) => <p className="rounded-lg border border-warn/40 bg-warn-soft px-4 py-3 text-fg">{children}</p>;
-const A = ({ href, children }: { href: string; children: ReactNode }) => <Link href={href} className="text-accent underline">{children}</Link>;
+const Code = ({ children }: { children: string }) => <pre tabIndex={0} className="overflow-x-auto rounded-xl border border-line bg-surface p-4 font-mono text-xs leading-relaxed text-ink">{children}</pre>;
+const Note = ({ children }: { children: ReactNode }) => <p className="rounded-lg border border-amber bg-amber/20 px-4 py-3 text-ink">{children}</p>;
+const A = ({ href, children }: { href: string; children: ReactNode }) => <Link href={href} className="text-ink underline">{children}</Link>;
 
 export const DOCS: Doc[] = [
   {

@@ -15,8 +15,8 @@ export default async function DocPage({ params }: Props) {
   const doc = DOCS.find((d) => d.slug === slug);
   if (!doc) notFound();
   return (
-    <article className="max-w-3xl space-y-4 text-[15px] leading-relaxed text-muted [&_code]:font-mono [&_h2]:pt-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-fg [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5 [&_strong]:text-fg [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5">
-      <h1 className="text-3xl font-semibold tracking-tight text-fg">{doc.title}</h1>
+    <article className="max-w-3xl space-y-4 text-[15px] leading-relaxed text-muted [&_code]:font-mono [&_h2]:pt-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-ink [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5 [&_strong]:text-ink [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5">
+      <h1 className="display text-4xl text-ink">{doc.title}</h1>
       {doc.body}
     </article>
   );

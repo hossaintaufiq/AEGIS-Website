@@ -1,7 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-const PAGES = ["/", "/docs", "/docs/start", "/docs/how-it-works", "/docs/connect", "/docs/roles"];
+const PAGES = ["/", "/demo", "/contact", "/docs", "/docs/start", "/docs/how-it-works", "/docs/connect", "/docs/roles"];
+
+async function seriousViolations(page: Page) {
+  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  return violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes[0]?.target}`);
+}
 
 test("public pages are accessible and fit every width", async ({ page }) => {
   for (const width of [390, 768, 1440]) {
@@ -10,37 +15,31 @@ test("public pages are accessible and fit every width", async ({ page }) => {
       await page.goto(path);
       await page.getByRole("heading", { level: 1 }).waitFor();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${path} at ${width}`).toBeLessThanOrEqual(0);
-      const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
-      expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id), `${path} at ${width}`).toEqual([]);
+      expect(await seriousViolations(page), `${path} at ${width}`).toEqual([]);
     }
   }
 });
 
-test("a visitor can decide the example case and reach the demo", async ({ page }) => {
+test("approving on the home page needs a name", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Approve", exact: true }).click();
-  await expect(page.getByText("Approved by you.")).toBeVisible();
-  await page.getByRole("link", { name: "Try demo" }).first().click();
-  await expect(page).toHaveURL(/\/login$/);
+  await page.locator("form").getByRole("button", { name: "Approve" }).click();
+  await expect(page.getByText("Type your name to sign.")).toBeVisible();
+  await page.getByLabel("Your name").fill("Sam Example");
+  await page.locator("form").getByRole("button", { name: "Approve" }).click();
+  await expect(page.getByText("approved blocking 14 addresses")).toBeVisible();
 });
 
-test("scrolling tells the attack story and waits for approval", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Approve the block" }).click();
-  await expect(page.getByRole("heading", { name: "You gave the order" })).toBeVisible();
-  await page.getByRole("button", { name: "Pause animation" }).click();
-  await expect(page.getByRole("button", { name: "Play animation" })).toBeVisible();
-});
-
-test("the sandbox waits for a decision", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Explore the demo" }).first().click();
-  const sandbox = page.getByRole("dialog", { name: "Demo sandbox" });
-  await expect(sandbox.getByText("Waiting for human approval")).toBeVisible();
-  const { violations } = await new AxeBuilder({ page }).include("dialog[open]").analyze();
-  expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
-  await sandbox.getByRole("button", { name: "Deny and investigate" }).click();
-  await expect(sandbox.getByText("Denied. Nothing changed.")).toBeVisible();
-  await sandbox.getByRole("button", { name: "Close sandbox" }).click();
-  await expect(sandbox).toBeHidden();
-});
+for (const attack of ["Login attack", "SQL injection"]) {
+  test(`${attack}: the demo waits for a signed decision`, async ({ page }) => {
+    await page.goto("/demo");
+    await page.getByRole("button", { name: attack }).click();
+    for (const next of ["See what the agents found", "Read the explanation", "Decide what to do"]) await page.getByRole("button", { name: next }).click();
+    await page.getByRole("button", { name: "Approve", exact: true }).click();
+    await expect(page.getByText("Type your name before you decide.")).toBeVisible();
+    await page.getByLabel("Your name").fill("Sam Example");
+    expect(await seriousViolations(page)).toEqual([]);
+    await page.getByRole("button", { name: "Approve", exact: true }).click();
+    await expect(page.getByText("Sam Example approved")).toBeVisible();
+    expect(await seriousViolations(page)).toEqual([]);
+  });
+}
