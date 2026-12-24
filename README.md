@@ -4,12 +4,13 @@ The public landing page and documentation. The product is a separate app; "Try d
 
 ## Run
 
+    cd frontend
     npm install
     npm run dev
 
 ## Deploy on Vercel
 
-Import the repository. Vercel detects Next.js, so no settings are needed.
+Import the repository and set **Root Directory** to `frontend`.
 To point the demo links somewhere else, set `NEXT_PUBLIC_APP_URL` and redeploy.
 
 ## Keep in step with the product

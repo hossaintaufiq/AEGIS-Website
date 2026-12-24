@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "AEGIS", template: "%s | AEGIS" },
-  description: "AI cyber defence that shows evidence for every finding and changes nothing without your approval.",
+  description: "AI cyber defense that shows evidence for every finding and changes nothing without your approval.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
