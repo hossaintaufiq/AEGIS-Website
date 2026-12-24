@@ -81,7 +81,7 @@ export function Landing() {
                 <div><dt className="text-sm text-muted">Today</dt><dd className="font-semibold">Product demo on simulated data</dd></div>
                 <div><dt className="text-sm text-muted">Next proof</dt><dd className="font-semibold">Measured results on a live site</dd></div>
               </dl>
-              <Button asChild size="lg"><Link href="/contact">Book a call</Link></Button>
+              <div className="flex flex-wrap gap-3"><Button asChild variant="outline" size="lg"><Link href="/investors">Read the investor page</Link></Button><Button asChild size="lg"><Link href="/contact">Book a call</Link></Button></div>
             </div>
           </div>
         </section>

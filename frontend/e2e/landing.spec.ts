@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const PAGES = ["/", "/demo", "/contact", "/docs", "/docs/start", "/docs/how-it-works", "/docs/connect", "/docs/roles"];
+const PAGES = ["/", "/demo", "/contact", "/how-it-works", "/security", "/investors", "/docs", "/docs/start", "/docs/how-it-works", "/docs/connect", "/docs/roles"];
 
 async function seriousViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
