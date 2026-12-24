@@ -4,7 +4,7 @@ import { LinkButton } from "./button";
 import { Footer } from "./footer";
 import { Header } from "./header";
 
-export const wrap = "mx-auto w-full max-w-7xl px-5 sm:px-8";
+export const wrap = "mx-auto w-full max-w-[96rem] px-4 sm:px-8";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   return (<><Header /><main id="main">{children}</main><Footer /></>);
