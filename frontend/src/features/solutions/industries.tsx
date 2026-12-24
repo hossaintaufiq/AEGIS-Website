@@ -43,7 +43,7 @@ export function Industries() {
         ))}
       </div>
       {SEGMENTS.map((s, i) => (
-        <div key={s.id} id={`${s.id}-panel`} role="tabpanel" aria-labelledby={s.id} hidden={at !== i} tabIndex={0} className="fade mt-3 rounded-lg border border-white/10 bg-[#15181d] p-5 sm:p-8">
+        <div key={s.id} id={`${s.id}-panel`} role="tabpanel" aria-labelledby={s.id} hidden={at !== i} tabIndex={0} className="fade mt-3 rounded-lg border border-white/10 bg-panel p-5 sm:p-8">
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.3fr]">
             <IndustryScene id={s.id} />
             <dl className="divide-y divide-white/10">
