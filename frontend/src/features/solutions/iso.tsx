@@ -1,8 +1,8 @@
 /** Flat isometric drawing: used for the preview, the no-WebGL diagram and the industry scenes. */
 const at = (x: number, y: number, z: number) => `${((x - z) * 0.866).toFixed(1)},${((x + z) * 0.5 - y).toFixed(1)}`;
 const TONES = {
-  stone: ["#3b414c", "#262b33", "#1c2027"], metal: ["#aab1bd", "#767e8b", "#565d69"], base: ["#2a2e36", "#1b1e24", "#14161b"],
-  amber: ["var(--amber-hi)", "var(--amber-mid)", "var(--amber-lo)"], red: ["#ff7a7a", "#e0393f", "#a3222a"], white: ["#f4f5f7", "#c3c8d1", "#9aa1ad"], glass: ["#8fa0b855", "#8fa0b833", "#8fa0b822"],
+  stone: ["#303336", "#222427", "#191b1d"], metal: ["#aeb2b6", "#7a7e83", "#595d61"], base: ["#222426", "#161819", "#0f1011"],
+  amber: ["var(--accent-hi)", "var(--accent-mid)", "var(--accent-lo)"], red: ["#ff7a7a", "#e0393f", "#a3222a"], white: ["#f4f5f7", "#c3c8d1", "#9aa1ad"], glass: ["#8fa0b855", "#8fa0b833", "#8fa0b822"],
 } as const;
 type Tone = keyof typeof TONES;
 
@@ -21,7 +21,7 @@ function Box({ x, y = 0, z, w, h, d, t = "stone" }: { x: number; y?: number; z: 
 const Plinth = ({ x, z, w, d, on }: { x: number; z: number; w: number; d: number; on?: boolean }) => (
   <>
     <Box x={x} y={-12} z={z} w={w} h={12} d={d} t="base" />
-    <polyline fill="none" stroke={on ? "var(--amber)" : "#4b515d"} strokeWidth={on ? 3 : 1.5} points={[at(x, 0, z + d), at(x + w, 0, z + d), at(x + w, 0, z)].join(" ")} />
+    <polyline fill="none" stroke={on ? "var(--accent)" : "#3f4347"} strokeWidth={on ? 3 : 1.5} points={[at(x, 0, z + d), at(x + w, 0, z + d), at(x + w, 0, z)].join(" ")} />
   </>
 );
 
@@ -43,7 +43,7 @@ export function WorldDiagram({ active = null, labels = true, className = "size-f
       <g opacity={dim(0)}><Plinth x={-80} z={-80} w={150} d={130} on={active === 0} /><Box x={-55} z={-65} w={100} h={95} d={40} />{[0, 1, 2, 3].map((i) => <Box key={i} x={-45} y={14 + i * 20} z={-24} w={80} h={5} d={1} t="metal" />)}<Box x={-65} z={0} w={75} h={45} d={40} t="metal" /><Box x={-65} y={45} z={20} w={75} h={6} d={30} t="amber" /><Box x={25} z={5} w={35} h={55} d={35} t="glass" /></g>
       <g opacity={dim(1)}><Plinth x={-230} z={70} w={80} d={80} on={active === 1} /><Box x={-215} z={85} w={18} h={70} d={18} t="base" /><Box x={-190} z={100} w={16} h={44} d={16} t="base" /><Box x={-211} y={82} z={89} w={10} h={10} d={10} t="red" />{[0, 1, 2].map((i) => <Box key={i} x={-145 + i * 24} y={12} z={88 - i * 24} w={11} h={11} d={11} t="red" />)}</g>
       <g opacity={dim(3)}><Plinth x={100} z={10} w={110} d={100} on={active === 3} /><Box x={125} z={30} w={24} h={30} d={60} t="metal" /><Box x={128} y={30} z={40} w={6} h={30} d={40} t="amber" /><Box x={165} z={47} w={24} h={46} d={26} t="white" /><Box x={168} y={50} z={50} w={18} h={18} d={20} t="white" /></g>
-      {labels && DIAGRAM.map((l, i) => <text key={l.label} x={l.lx} y={l.ly} textAnchor="middle" fontSize="15" fill={active === i ? "var(--amber)" : "#f4f5f7"} opacity={dim(i)}>{l.label}</text>)}
+      {labels && DIAGRAM.map((l, i) => <text key={l.label} x={l.lx} y={l.ly} textAnchor="middle" fontSize="15" fill={active === i ? "var(--accent)" : "#f4f5f7"} opacity={dim(i)}>{l.label}</text>)}
     </svg>
   );
 }

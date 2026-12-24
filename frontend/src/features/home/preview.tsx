@@ -50,7 +50,7 @@ export function Preview() {
               {AGENTS.map((a, i) => {
                 const done = step > (i === 3 ? 3 : i);
                 const now = !done && step === (i === 3 ? 4 : i);
-                return <li key={a} className="flex items-center justify-between gap-2"><span>{a} agent</span><span className={cn("text-xs", now ? "text-amber" : "text-muted")}>{done || (i === 3 && step === 4) ? "Done" : now ? "Working" : "Idle"}</span></li>;
+                return <li key={a} className="flex items-center justify-between gap-2"><span>{a} agent</span><span className={cn("text-xs", now ? "text-accent" : "text-muted")}>{done || (i === 3 && step === 4) ? "Done" : now ? "Working" : "Idle"}</span></li>;
               })}
             </ul>
           </div>
@@ -63,9 +63,9 @@ export function Preview() {
               <p className="font-mono text-xs uppercase text-muted">Investigation summary</p>
               <p className="mt-2">{SUMMARY}</p>
             </div>
-            <div className={cn("rounded-lg border p-4 transition-colors duration-500", step === 3 ? "border-amber bg-amber/10" : "bg-bg")}>
-              <p className={cn("font-mono text-xs uppercase", step === 3 ? "text-amber" : "text-muted")}>{step > 3 ? "Human decision recorded" : step === 3 ? "Waiting for a human" : "Approval"}</p>
-              <p className="mt-2 flex items-center gap-2">{step > 3 && <Check className="size-4 text-amber" aria-hidden />}{ACTION}</p>
+            <div className={cn("rounded-lg border p-4 transition-colors duration-500", step === 3 ? "border-accent bg-accent/10" : "bg-bg")}>
+              <p className={cn("font-mono text-xs uppercase", step === 3 ? "text-accent" : "text-muted")}>{step > 3 ? "Human decision recorded" : step === 3 ? "Waiting for a human" : "Approval"}</p>
+              <p className="mt-2 flex items-center gap-2">{step > 3 && <Check className="size-4 text-accent" aria-hidden />}{ACTION}</p>
             </div>
           </div>
           <div className={panel}>

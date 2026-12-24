@@ -10,8 +10,8 @@ const GROUPS = [
 
 export function Footer() {
   return (
-    <footer className="border-t bg-bg-2">
-      <div className="mx-auto max-w-[96rem] px-4 py-14 sm:px-8">
+    <footer className="border-t">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div>
             <Logo />
@@ -20,7 +20,7 @@ export function Footer() {
           {GROUPS.map((g) => (
             <div key={g.title}>
               <h2 className="font-mono text-xs uppercase tracking-widest text-muted">{g.title}</h2>
-              <ul className="mt-3">{g.links.map(([label, href]) => <li key={href}><Link href={href} className="inline-flex min-h-9 items-center text-sm hover:text-amber">{label}</Link></li>)}</ul>
+              <ul className="mt-3">{g.links.map(([label, href]) => <li key={href}><Link href={href} className="inline-flex min-h-9 items-center text-sm hover:text-accent">{label}</Link></li>)}</ul>
             </div>
           ))}
         </div>

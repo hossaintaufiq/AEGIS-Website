@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: Props) {
 function Render({ block }: { block: Block }) {
   switch (block.type) {
     case "p": return <p>{block.text}</p>;
-    case "note": return <p className="rounded-lg border-l-2 border-amber bg-surface px-4 py-3 text-fg">{block.text}</p>;
-    case "link": return <p><Link href={block.href} className="text-amber underline underline-offset-4">{block.label}</Link></p>;
+    case "note": return <p className="rounded-lg border-l-2 border-accent bg-surface px-4 py-3 text-fg">{block.text}</p>;
+    case "link": return <p><Link href={block.href} className="text-accent underline underline-offset-4">{block.label}</Link></p>;
     case "ul": return <ul className="list-disc space-y-2 pl-5">{block.items.map((i) => <li key={i}>{i}</li>)}</ul>;
     case "ol": return <ol className="list-decimal space-y-2 pl-5">{block.items.map((i) => <li key={i}>{i}</li>)}</ol>;
     case "table": return (

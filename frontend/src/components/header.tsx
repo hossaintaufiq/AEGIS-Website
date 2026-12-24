@@ -8,7 +8,6 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { button, LinkButton } from "./button";
 import { Logo } from "./logo";
-import { ThemeToggle } from "./theme-toggle";
 
 type Item = { label: string; href?: string; children?: { label: string; href: string; hint: string }[] };
 
@@ -60,7 +59,7 @@ export function Header() {
 
   return (
     <header ref={root} className="sticky top-0 z-40 border-b bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[96rem] items-center justify-between gap-4 px-4 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
         <Link href="/" aria-label="AEGIS home" className="flex min-h-11 items-center" onClick={close}><Logo /></Link>
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV.map((item) => item.children
@@ -68,7 +67,6 @@ export function Header() {
             : <Link key={item.label} href={item.href!} aria-current={path === item.href ? "page" : undefined} className={cn(button({ variant: "ghost" }), "aria-[current=page]:text-fg")}>{item.label}</Link>)}
         </nav>
         <div className="flex items-center gap-2">
-          <ThemeToggle />
           <LinkButton href="/contact" variant="ghost" size="md" className="hidden sm:inline-flex">Book a Call</LinkButton>
           <LinkButton href={LOGIN_URL} size="md">Launch Demo</LinkButton>
           <button type="button" className="grid size-11 place-items-center rounded-lg border lg:hidden" aria-expanded={mobile} aria-controls="mobile-menu" aria-label="Menu" onClick={() => setMobile(!mobile)}>

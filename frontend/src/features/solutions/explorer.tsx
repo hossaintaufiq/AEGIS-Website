@@ -78,11 +78,11 @@ export function Explorer() {
           <div aria-hidden className={cn("pointer-events-none absolute inset-0 overflow-hidden", !ready && "hidden")}>
             {STAGES.map((s, i) => (
               <span key={s.id} ref={(el) => { labels.current[i] = el; }} className={cn("absolute left-0 top-0 flex items-center gap-1.5 whitespace-nowrap rounded border border-white/15 bg-deep/90 px-2 py-1 font-mono text-[11px] uppercase tracking-wider text-white", stage !== null && stage !== i && "invisible")}>
-                <b className="text-amber">0{i + 1}</b><span className={cn(stage === null && "max-md:hidden")}>{s.label}</span>
+                <b className="text-accent">0{i + 1}</b><span className={cn(stage === null && "max-md:hidden")}>{s.label}</span>
               </span>
             ))}
           </div>
-          <p className="pointer-events-none absolute left-3 top-3 rounded border border-amber/60 bg-bg-2/80 px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest text-amber">Simulated demonstration</p>
+          <p className="pointer-events-none absolute left-3 top-3 rounded border border-accent/60 bg-bg-2/80 px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest text-accent">Simulated demonstration</p>
         </div>
 
         <div className="flex flex-col bg-panel p-5 sm:p-6" aria-live="polite">
@@ -92,13 +92,13 @@ export function Explorer() {
           {current && <p className="mt-4 border-l-2 border-white/20 pl-3 text-sm">{current.see}</p>}
 
           {stage === 3 && (
-            <div className="mt-5 rounded-md border border-amber bg-deep p-4">
-              <p className="font-mono text-xs uppercase tracking-widest text-amber">Security decision required</p>
+            <div className="mt-5 rounded-md border border-accent bg-deep p-4">
+              <p className="font-mono text-xs uppercase tracking-widest text-accent">Security decision required</p>
               <p className="mt-2 text-sm text-muted">Suspicious activity detected.</p>
               <p className="mt-3 text-sm text-muted">Recommended action:</p>
               <p className="font-medium">Block 14 suspicious addresses and reset 2 compromised passwords.</p>
               <div className="mt-4 grid grid-cols-2 gap-2">
-                <button type="button" onClick={() => decide("approved")} className="inline-flex min-h-12 items-center justify-center gap-2 rounded bg-amber font-semibold text-bg hover:brightness-110"><Check className="size-4" aria-hidden />Approve</button>
+                <button type="button" onClick={() => decide("approved")} className="inline-flex min-h-12 items-center justify-center gap-2 rounded bg-accent font-semibold text-bg hover:brightness-110"><Check className="size-4" aria-hidden />Approve</button>
                 <button type="button" onClick={() => decide("rejected")} className="inline-flex min-h-12 items-center justify-center gap-2 rounded border border-white/30 font-semibold hover:border-white/60"><X className="size-4" aria-hidden />Reject</button>
               </div>
               <p className="mt-3 text-xs text-muted">{decision ? `You ${decision} this. Choosing again replaces the simulated answer.` : "Nothing happens until you choose."}</p>
@@ -111,7 +111,7 @@ export function Explorer() {
                 ["Human decision recorded", decision ? `${decision === "approved" ? "Approved" : "Rejected"} by the demo visitor` : "Still waiting for a person"],
                 ["Outcome recorded", decision === "approved" ? "Addresses blocked, passwords reset (simulated)" : decision === "rejected" ? "No action taken. Case stays open" : "Nothing to record yet"]].map(([t, d], i) => (
                 <li key={t} className="relative pb-4 pl-5 last:pb-0">
-                  <span aria-hidden className={cn("absolute -left-[5px] top-1.5 size-2.5 rounded-full", i < 2 || decision ? "bg-amber" : "border border-white/40 bg-panel")} />
+                  <span aria-hidden className={cn("absolute -left-[5px] top-1.5 size-2.5 rounded-full", i < 2 || decision ? "bg-accent" : "border border-white/40 bg-panel")} />
                   <span className="block font-medium">{t}</span><span className="text-muted">{d}</span>
                 </li>
               ))}
@@ -126,8 +126,8 @@ export function Explorer() {
       <div role="group" aria-label="Stages" className="mt-3 flex snap-x gap-2 overflow-x-auto pb-1 sm:grid sm:grid-cols-5 sm:overflow-visible">
         {STAGES.map((s, i) => (
           <button key={s.id} type="button" aria-pressed={stage === i} onClick={() => go(i)}
-            className={cn("min-h-14 min-w-32 shrink-0 snap-start rounded border-t-2 bg-white/[0.04] px-3 py-2 text-left sm:min-w-0", stage === i ? "border-amber bg-white/10" : "border-white/15 text-muted hover:text-fg")}>
-            <span className="block font-mono text-xs text-amber">0{i + 1}</span><span className="text-sm">{s.title}</span>
+            className={cn("min-h-14 min-w-32 shrink-0 snap-start rounded border-t-2 bg-white/[0.04] px-3 py-2 text-left sm:min-w-0", stage === i ? "border-accent bg-white/10" : "border-white/15 text-muted hover:text-fg")}>
+            <span className="block font-mono text-xs text-accent">0{i + 1}</span><span className="text-sm">{s.title}</span>
           </button>
         ))}
       </div>
@@ -135,12 +135,12 @@ export function Explorer() {
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button type="button" className={control} disabled={stage === null} onClick={() => go(stage ? stage - 1 : null)}><ChevronLeft className="size-4" aria-hidden />Previous</button>
         <button type="button" className={control} disabled={stage === 4} onClick={() => go(stage === null ? 0 : stage + 1)}>Next<ChevronRight className="size-4" aria-hidden /></button>
-        <button type="button" className={cn(control, "border-amber/70")} onClick={() => (playing ? setPlaying(false) : stage === 4 ? restart() : setPlaying(true))}>
+        <button type="button" className={cn(control, "border-accent/70")} onClick={() => (playing ? setPlaying(false) : stage === 4 ? restart() : setPlaying(true))}>
           {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}{playing ? "Pause" : "Play walkthrough"}
         </button>
         <button type="button" className={control} onClick={restart}><RotateCcw className="size-4" aria-hidden />Restart</button>
         <button type="button" className={control} onClick={() => go(null)}><MapIcon className="size-4" aria-hidden />Whole system</button>
-        <p role="status" className="text-sm text-amber">{playing && waiting ? "Walkthrough paused: waiting for your decision." : ""}</p>
+        <p role="status" className="text-sm text-accent">{playing && waiting ? "Walkthrough paused: waiting for your decision." : ""}</p>
       </div>
     </div>
   );

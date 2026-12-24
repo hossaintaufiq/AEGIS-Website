@@ -20,7 +20,7 @@ export function Sidebar() {
     <nav aria-label="Documentation" className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-11 w-full items-center justify-between rounded-lg border px-4 text-sm lg:hidden">Browse documentation<ChevronDown className={cn("size-4", open && "rotate-180")} aria-hidden /></button>
       <div className={cn("mt-3 lg:mt-0 lg:block", !open && "hidden")}>
-        <label className="flex min-h-11 items-center gap-2 rounded-lg border bg-bg-2 px-3 focus-within:border-amber">
+        <label className="flex min-h-11 items-center gap-2 rounded-lg border bg-bg-2 px-3 focus-within:border-accent">
           <Search className="size-4 text-muted" aria-hidden />
           <span className="sr-only">Search documentation</span>
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search docs" className="w-full bg-transparent text-sm outline-none placeholder:text-muted" />
@@ -33,7 +33,7 @@ export function Sidebar() {
             <ul className="mt-2">
               {hits.filter((a) => a.group === g).map((a) => (
                 <li key={a.slug}><Link href={`/docs/${a.slug}`} onClick={() => setOpen(false)} aria-current={path === `/docs/${a.slug}` ? "page" : undefined}
-                  className="flex min-h-10 items-center rounded-md border-l-2 border-transparent px-3 text-sm text-muted hover:text-fg aria-[current=page]:border-amber aria-[current=page]:bg-surface aria-[current=page]:text-fg">{a.title}</Link></li>
+                  className="flex min-h-10 items-center rounded-md border-l-2 border-transparent px-3 text-sm text-muted hover:text-fg aria-[current=page]:border-accent aria-[current=page]:bg-surface aria-[current=page]:text-fg">{a.title}</Link></li>
               ))}
             </ul>
           </div>
