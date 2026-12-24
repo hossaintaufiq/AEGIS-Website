@@ -68,7 +68,7 @@ export function Explorer() {
   return (
     <div>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 lg:grid-cols-[minmax(0,1fr)_23rem]">
-        <div ref={box} className="relative h-[21rem] bg-[radial-gradient(120%_90%_at_50%_35%,#242933,#121418_70%)] sm:h-[28rem] lg:h-[clamp(32rem,calc(100svh-16rem),46rem)]"
+        <div ref={box} className="relative h-[21rem] bg-[radial-gradient(120%_90%_at_50%_35%,var(--surface),var(--bg-2)_70%)] sm:h-[28rem] lg:h-[clamp(32rem,calc(100svh-16rem),46rem)]"
           onPointerDown={(e) => { if (e.pointerType !== "mouse") touch.current = e.clientX; }}
           onPointerMove={(e) => { if (touch.current !== null) drag.current = Math.max(-0.45, Math.min(0.45, (touch.current - e.clientX) / 260)); }}
           onPointerUp={() => { touch.current = null; }} onPointerCancel={() => { touch.current = null; }}
@@ -77,22 +77,22 @@ export function Explorer() {
           {view.gl && <div className="absolute inset-0"><Guard onFail={onFail}><Scene stage={stage} decision={decision} still={view.still} lite={view.lite} running={visible} drag={drag} getLabel={getLabel} onPick={go} onReady={onReady} /></Guard></div>}
           <div aria-hidden className={cn("pointer-events-none absolute inset-0 overflow-hidden", !ready && "hidden")}>
             {STAGES.map((s, i) => (
-              <span key={s.id} ref={(el) => { labels.current[i] = el; }} className={cn("absolute left-0 top-0 flex items-center gap-1.5 whitespace-nowrap rounded border border-white/15 bg-[#0d0f13]/90 px-2 py-1 font-mono text-[11px] uppercase tracking-wider text-white", stage !== null && stage !== i && "invisible")}>
+              <span key={s.id} ref={(el) => { labels.current[i] = el; }} className={cn("absolute left-0 top-0 flex items-center gap-1.5 whitespace-nowrap rounded border border-white/15 bg-deep/90 px-2 py-1 font-mono text-[11px] uppercase tracking-wider text-white", stage !== null && stage !== i && "invisible")}>
                 <b className="text-amber">0{i + 1}</b><span className={cn(stage === null && "max-md:hidden")}>{s.label}</span>
               </span>
             ))}
           </div>
-          <p className="pointer-events-none absolute left-3 top-3 rounded border border-amber/60 bg-[#121418]/80 px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest text-amber">Simulated demonstration</p>
+          <p className="pointer-events-none absolute left-3 top-3 rounded border border-amber/60 bg-bg-2/80 px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest text-amber">Simulated demonstration</p>
         </div>
 
-        <div className="flex flex-col bg-[#15181d] p-5 sm:p-6" aria-live="polite">
+        <div className="flex flex-col bg-panel p-5 sm:p-6" aria-live="polite">
           <p className="font-mono text-xs uppercase tracking-widest text-muted">{current ? `Stage 0${stage! + 1} of 05` : "The whole system"}</p>
           <h3 ref={heading} tabIndex={-1} className="mt-3 text-2xl font-semibold outline-none">{current ? current.label : "One business, five steps"}</h3>
           <p className="mt-3 text-muted">{current ? current.text : "A business, something suspicious, AI agents that investigate, a person who decides and a record of it. Pick a step, or play the walkthrough."}</p>
           {current && <p className="mt-4 border-l-2 border-white/20 pl-3 text-sm">{current.see}</p>}
 
           {stage === 3 && (
-            <div className="mt-5 rounded-md border border-amber bg-[#0d0f13] p-4">
+            <div className="mt-5 rounded-md border border-amber bg-deep p-4">
               <p className="font-mono text-xs uppercase tracking-widest text-amber">Security decision required</p>
               <p className="mt-2 text-sm text-muted">Suspicious activity detected.</p>
               <p className="mt-3 text-sm text-muted">Recommended action:</p>
@@ -111,7 +111,7 @@ export function Explorer() {
                 ["Human decision recorded", decision ? `${decision === "approved" ? "Approved" : "Rejected"} by the demo visitor` : "Still waiting for a person"],
                 ["Outcome recorded", decision === "approved" ? "Addresses blocked, passwords reset (simulated)" : decision === "rejected" ? "No action taken. Case stays open" : "Nothing to record yet"]].map(([t, d], i) => (
                 <li key={t} className="relative pb-4 pl-5 last:pb-0">
-                  <span aria-hidden className={cn("absolute -left-[5px] top-1.5 size-2.5 rounded-full", i < 2 || decision ? "bg-amber" : "border border-white/40 bg-[#15181d]")} />
+                  <span aria-hidden className={cn("absolute -left-[5px] top-1.5 size-2.5 rounded-full", i < 2 || decision ? "bg-amber" : "border border-white/40 bg-panel")} />
                   <span className="block font-medium">{t}</span><span className="text-muted">{d}</span>
                 </li>
               ))}

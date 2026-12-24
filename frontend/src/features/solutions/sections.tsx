@@ -13,7 +13,7 @@ export function CaseStudy() {
     <ol className="mt-12 grid lg:grid-cols-5">
       {STORY.map((s) => (
         <li key={s.title} className="relative border-l border-white/20 pb-10 pl-6 last:pb-0 lg:border-l-0 lg:border-t lg:pb-0 lg:pl-0 lg:pr-6 lg:pt-7">
-          <span aria-hidden className={cn("absolute -left-[7px] top-1 size-3.5 rotate-45 border lg:-top-[7px] lg:left-0", s.tone === "red" ? "border-[#ff4d4d] bg-[#ff4d4d]" : s.tone === "amber" ? "border-amber bg-amber" : "border-white/50 bg-[#101216]")} />
+          <span aria-hidden className={cn("absolute -left-[7px] top-1 size-3.5 rotate-45 border lg:-top-[7px] lg:left-0", s.tone === "red" ? "border-[#ff4d4d] bg-[#ff4d4d]" : s.tone === "amber" ? "border-amber bg-amber" : "border-white/50 bg-bg-2")} />
           <p className="tabular font-mono text-xs text-muted">{s.time} am</p>
           <h3 className={cn("mt-2 text-lg font-semibold", s.tone === "amber" && "text-amber")}>{s.title}</h3>
           <p className="mt-2 text-sm text-muted">{s.text}</p>
