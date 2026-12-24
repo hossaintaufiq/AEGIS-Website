@@ -1,74 +1,86 @@
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { LinkButton } from "@/components/button";
-import { IntelligenceCore } from "@/components/core/intelligence-core";
-import { Shell, wrap } from "@/components/layout";
+import { Shell } from "@/components/layout";
 import { LOGIN_URL } from "@/config/app";
-import { SegmentTabs } from "@/features/solutions/segment-tabs";
-import { Story } from "@/features/solutions/story";
-import { cn } from "@/lib/utils";
+import { Explorer } from "@/features/solutions/explorer";
+import { Industries } from "@/features/solutions/industries";
+import { WorldDiagram } from "@/features/solutions/iso";
+import { CaseStudy, Comparison } from "@/features/solutions/sections";
 
-export const metadata = { title: "Solutions", description: "AI investigates. Humans decide. See how AEGIS turns suspicious activity into a recorded, human decision." };
+export const metadata = { title: "Solutions", description: "See how your business stays protected: from the first suspicious signal to the final human decision." };
 
-const VALUE = [
-  { term: "Speed", text: "Agents do the initial investigation and prepare a recommendation." },
-  { term: "Control", text: "A person owns the consequential decision." },
-  { term: "Accountability", text: "The decision and outcome are recorded." },
+const wrap = "mx-auto w-full max-w-[96rem] px-4 sm:px-8";
+const h2 = "max-w-4xl text-3xl font-semibold sm:text-5xl";
+
+const ADVANTAGES = [
+  ["Machine-speed investigation", "Agents do the gathering and explaining as soon as something looks wrong."],
+  ["Human-controlled consequential actions", "A person approves before anything that affects customers or systems."],
+  ["Traceable decisions", "What was recommended, who decided and what followed stay together."],
 ];
 
 export default function Solutions() {
   return (
     <Shell>
-      <section className="relative overflow-hidden">
-        <div className="tech-grid absolute inset-0" aria-hidden />
-        <div className={cn(wrap, "relative grid grid-cols-[minmax(0,1fr)] items-center gap-6 py-12 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2")}>
+      <div className="bg-[#101216]">
+        <section className={`${wrap} grid items-center gap-8 py-12 lg:grid-cols-[1.1fr_1fr] lg:py-16`}>
           <div>
-            <p className="eyebrow rise">AEGIS / Solutions</p>
-            <h1 className="rise mt-6 text-5xl font-semibold leading-[1.04] sm:text-7xl" style={{ animationDelay: "80ms" }}>AI investigates. <span className="block text-amber">Humans decide.</span></h1>
-            <p className="rise mt-7 max-w-lg text-lg text-muted" style={{ animationDelay: "160ms" }}>AEGIS turns suspicious activity into an explained recommendation. A named person approves consequential actions, and the decision is recorded.</p>
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted">Solutions · Inside AEGIS</p>
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.08] sm:text-6xl">See how your business stays protected.</h1>
+            <p className="mt-6 max-w-xl text-lg text-muted">From the first suspicious signal to the final human decision, discover how AEGIS turns autonomous investigation into accountable action.</p>
+            <a href="#inside" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded bg-amber px-6 font-semibold text-bg hover:brightness-110">Explore the system<ArrowDown className="size-4" aria-hidden /></a>
           </div>
-          <div className="text-center">
-            <div className="relative">
-              <div className="glow-amber absolute -inset-8" aria-hidden />
-              <IntelligenceCore accent={3} spread={0.4} className="relative mx-auto max-w-[22rem] sm:max-w-lg lg:max-w-[40rem]" />
+          <WorldDiagram labels={false} className="mx-auto w-full max-w-xl" />
+        </section>
+
+        <section id="inside" aria-labelledby="inside-title" className="scroll-mt-16 border-t border-white/10 py-10 sm:py-14">
+          <div className={wrap}>
+            <h2 id="inside-title" className="mb-6 text-2xl font-semibold sm:text-3xl">Inside AEGIS</h2>
+            <Explorer />
+          </div>
+        </section>
+
+        <section aria-labelledby="case-title" className="border-t border-white/10 py-20 sm:py-28">
+          <div className={wrap}>
+            <h2 id="case-title" className={h2}>One attack. Five stages. One accountable decision.</h2>
+            <p className="mt-4 text-muted">A simulated login attack on a fictional shop.</p>
+            <CaseStudy />
+          </div>
+        </section>
+
+        <section aria-labelledby="industry-title" className="border-t border-white/10 bg-[#0d0f13] py-20 sm:py-28">
+          <div className={wrap}>
+            <h2 id="industry-title" className={h2}>Solutions by industry</h2>
+            <Industries />
+          </div>
+        </section>
+
+        <section aria-labelledby="why-title" className="border-t border-white/10 py-20 sm:py-28">
+          <div className={wrap}>
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted">Why AEGIS</p>
+            <h2 id="why-title" className={`${h2} mt-4`}>AI handles the investigation. People own the decision.</h2>
+            <dl className="mt-12 grid gap-10 md:grid-cols-3">
+              {ADVANTAGES.map(([t, d], i) => (
+                <div key={t}>
+                  <span aria-hidden className="block font-mono text-5xl text-white/20">{i + 1}</span>
+                  <dt className="mt-4 text-xl font-semibold">{t}</dt>
+                  <dd className="mt-2 text-muted">{d}</dd>
+                </div>
+              ))}
+            </dl>
+            <Comparison />
+          </div>
+        </section>
+
+        <section aria-labelledby="end-title" className="border-t border-amber/50 bg-[linear-gradient(180deg,#1c1710,#101216)] py-20">
+          <div className={`${wrap} flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between`}>
+            <h2 id="end-title" className={h2}>See accountability in action.</h2>
+            <div className="flex flex-wrap gap-3">
+              <LinkButton href={LOGIN_URL}>Launch interactive demo<ArrowRight className="size-4" aria-hidden /></LinkButton>
+              <LinkButton href="/contact" variant="secondary">Book a call</LinkButton>
             </div>
-            <a href="#workflow" className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-fg">Explore the workflow<ArrowDown className="size-4" aria-hidden /></a>
           </div>
-        </div>
-      </section>
-
-      <Story />
-
-      <section aria-labelledby="value-title" className="py-24 sm:py-32">
-        <div className={wrap}>
-          <h2 id="value-title" className="max-w-4xl text-4xl font-semibold sm:text-6xl">Autonomy without surrendering control.</h2>
-          <dl className="mt-14 border-t">
-            {VALUE.map((v) => (
-              <div key={v.term} className="reveal grid gap-3 border-b py-8 md:grid-cols-[1fr_1.4fr] md:items-baseline">
-                <dt className="text-2xl font-medium sm:text-3xl">{v.term}</dt>
-                <dd className="text-lg text-muted">{v.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section aria-labelledby="segments-title" className="border-t bg-bg-2 py-20 sm:py-28">
-        <div className={wrap}>
-          <h2 id="segments-title" className="max-w-3xl text-3xl font-semibold sm:text-5xl">Who it is meant for</h2>
-          <SegmentTabs />
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden border-t py-24 text-center">
-        <div className="glow-amber absolute inset-0" aria-hidden />
-        <div className={cn(wrap, "relative")}>
-          <h2 className="text-3xl font-semibold sm:text-5xl">See the decision from the inside.</h2>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <LinkButton href={LOGIN_URL} arrow>Launch interactive demo</LinkButton>
-            <LinkButton href="/contact" variant="secondary">Book a call</LinkButton>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </Shell>
   );
 }
