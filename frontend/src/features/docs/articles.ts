@@ -76,4 +76,19 @@ export const ARTICLES: Article[] = [
 ];
 
 export const GROUPS = [...new Set(ARTICLES.map((a) => a.group))];
-export const textOf = (a: Article) => JSON.stringify([a.title, a.summary, a.sections]).toLowerCase();
+/** The readable words of a block, for search and reading time. */
+const words = (b: Block) => ("text" in b ? b.text : "items" in b ? b.items.join(" ") : "rows" in b ? [...b.head, ...b.rows.flat()].join(" ") : b.label);
+const body = (s: Article["sections"][number]) => `${s.title}. ${s.blocks.map(words).join(" ")}`;
+
+export const minutes = (a: Article) => Math.max(1, Math.round(a.sections.map(body).join(" ").split(/\s+/).length / 200));
+
+/** One result per matching article, pointing at the first section that matches. `q` is lower case. */
+export function search(q: string) {
+  return ARTICLES.flatMap((article) => {
+    const section = article.sections.find((s) => body(s).toLowerCase().includes(q));
+    if (!section && !`${article.title} ${article.summary}`.toLowerCase().includes(q)) return [];
+    const text = section ? section.blocks.map(words).join(" ") : article.summary;
+    const at = Math.max(0, text.toLowerCase().indexOf(q) - 30);
+    return [{ article, section, snippet: (at ? "…" : "") + text.slice(at, at + 100) }];
+  });
+}

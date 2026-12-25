@@ -1,13 +1,14 @@
-import { Shell, wrap } from "@/components/layout";
+import { Shell } from "@/components/layout";
 import { Sidebar } from "@/features/docs/sidebar";
-import { cn } from "@/lib/utils";
 
 export default function DocsLayout({ children }: { children: React.ReactNode }) {
   return (
     <Shell>
-      <div className={cn(wrap, "grid grid-cols-[minmax(0,1fr)] gap-10 py-10 lg:grid-cols-[15rem_minmax(0,1fr)]")}>
-        <Sidebar />
-        <div>{children}</div>
+      <div className="border-b">
+        <div className="mx-auto grid max-w-[88rem] grid-cols-[minmax(0,1fr)] lg:grid-cols-[17rem_minmax(0,1fr)]">
+          <Sidebar />
+          <div className="min-h-[70svh] px-4 py-8 sm:px-8 lg:px-12 lg:py-12">{children}</div>
+        </div>
       </div>
     </Shell>
   );
