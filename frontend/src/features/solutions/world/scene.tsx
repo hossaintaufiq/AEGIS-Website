@@ -17,17 +17,17 @@ const POS: Record<AreaId, V> = { business: [0, 0, 0], threat: [-4.7, 0, 5.2], ag
 const VIEWS: { at: V; span: number }[] = [
   { at: [0, 0.6, 0], span: 10 }, { at: [-2.5, 0.4, 2.8], span: 11 }, { at: [-3.2, 0.6, -2], span: 11.5 }, { at: [4.3, 0.8, 1.2], span: 9 }, { at: [4.5, 0.8, -2.2], span: 11 },
 ];
-const OVERVIEW = { at: [0, 0.2, -0.3] as V, span: 18.5 };
+const OVERVIEW = { at: [0, 0.2, -0.3] as V, span: 20.5 };
 
 function createMaterials() {
   const std = (color: string, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.35, ...o });
   return {
-    base: std("#3a404b", { roughness: 0.8, metalness: 0.2 }),
-    edge: std("#5c6370", { metalness: 0.85, roughness: 0.35 }),
-    titanium: std("#9aa1ad", { metalness: 0.8, roughness: 0.38 }),
-    dark: std("#3b414d", { metalness: 0.3 }),
-    glass: std("#8fa0b8", { transparent: true, opacity: 0.28, roughness: 0.08, metalness: 0.2, depthWrite: false }),
-    amber: std("#ffb000", { emissive: "#ff8a00", emissiveIntensity: 0.9 }),
+    base: std("#2b2e31", { roughness: 0.8, metalness: 0.2 }),
+    edge: std("#55595e", { metalness: 0.85, roughness: 0.35 }),
+    titanium: std("#a2a6aa", { metalness: 0.8, roughness: 0.38 }),
+    dark: std("#303336", { metalness: 0.3 }),
+    glass: std("#9fb5ac", { transparent: true, opacity: 0.28, roughness: 0.08, metalness: 0.2, depthWrite: false }),
+    amber: std("#00e58f", { emissive: "#00a868", emissiveIntensity: 0.9 }),
     red: std("#ff4d4d", { emissive: "#e01e2f", emissiveIntensity: 1.1 }),
     white: std("#f4f5f7", { emissive: "#c8ccd4", emissiveIntensity: 0.35 }),
   };
@@ -334,9 +334,9 @@ function World({ stage, decision, still, lite, drag, getLabel, onPick, onReady }
     <>
       <Rig stage={stage} still={still} drag={drag} lite={lite} />
       <Redraw watch={[stage, decision]} />
-      <hemisphereLight args={["#d5def0", "#2a2e36", 1.7]} />
-      <directionalLight position={[7, 14, 9]} intensity={2.1} color="#fff1dc" castShadow shadow-mapSize={lite ? [512, 512] : [2048, 2048]} shadow-camera-left={-13} shadow-camera-right={13} shadow-camera-top={13} shadow-camera-bottom={-13} shadow-bias={-0.0006} />
-      <directionalLight position={[-9, 5, -6]} intensity={0.7} color="#7f97c4" />
+      <hemisphereLight args={["#e6ece9", "#1c1f1e", 1.6]} />
+      <directionalLight position={[7, 14, 9]} intensity={2.1} color="#ffffff" castShadow shadow-mapSize={lite ? [512, 512] : [2048, 2048]} shadow-camera-left={-13} shadow-camera-right={13} shadow-camera-top={13} shadow-camera-bottom={-13} shadow-bias={-0.0006} />
+      <directionalLight position={[-9, 5, -6]} intensity={0.7} color="#8fbfaa" />
       <Walkways stage={stage} />
       <Area id="business" size={[4.4, 3.4]} labelY={3} {...area}><Business still={still} /></Area>
       <Area id="threat" size={[2.6, 2.4]} labelY={3.1} {...area}><Threat decision={decision} stage={stage} still={still} /></Area>

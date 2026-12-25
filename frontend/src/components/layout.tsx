@@ -4,7 +4,7 @@ import { LinkButton } from "./button";
 import { Footer } from "./footer";
 import { Header } from "./header";
 
-export const wrap = "mx-auto w-full max-w-[96rem] px-4 sm:px-8";
+export const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-8";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   return (<><Header /><main id="main">{children}</main><Footer /></>);
@@ -26,7 +26,7 @@ export function PageHero({ eyebrow, title, lead, children }: { eyebrow: string; 
 
 export function Section({ eyebrow, title, lead, alt, id, children }: { eyebrow?: string; title: React.ReactNode; lead?: string; alt?: boolean; id?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className={cn("scroll-mt-20 py-20 sm:py-28", alt && "border-y bg-bg-2")}>
+    <section id={id} className={cn("scroll-mt-20 py-20 sm:py-28", alt && "border-y")}>
       <div className={wrap}>
         <div className="reveal mb-12 max-w-3xl">
           {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
@@ -56,13 +56,13 @@ export function Rows({ items }: { items: { title: string; text: string }[] }) {
 
 export function FinalCta({ title = "Experience AEGIS." }: { title?: string }) {
   return (
-    <section className="relative overflow-hidden border-t py-28 text-center sm:py-36">
-      <div className="glow-amber absolute inset-0" aria-hidden />
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber to-transparent" aria-hidden />
-      <div className={cn(wrap, "relative")}>
-        <h2 className="text-4xl font-semibold sm:text-6xl">{title}</h2>
-        <p className="mx-auto mt-5 max-w-xl text-lg text-muted">AI works at machine speed. Humans remain accountable.</p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
+    <section className="border-t py-24 sm:py-28">
+      <div className={cn(wrap, "reveal flex flex-wrap items-end justify-between gap-8")}>
+        <div>
+          <h2 className="text-4xl sm:text-6xl">{title}</h2>
+          <p className="mt-4 max-w-xl text-lg text-muted">AI works at machine speed. Humans remain accountable.</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
           <LinkButton href={LOGIN_URL} arrow>Launch Demo</LinkButton>
           <LinkButton href="/contact" variant="secondary">Book a Call</LinkButton>
         </div>

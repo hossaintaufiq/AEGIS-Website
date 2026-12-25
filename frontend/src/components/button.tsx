@@ -3,14 +3,14 @@ import { ArrowRight } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-export const button = cva("inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-[background-color,border-color,filter] duration-150 select-none", {
+export const button = cva("inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-[background-color,border-color,filter] duration-150 select-none", {
   variants: {
     variant: {
-      primary: "bg-amber text-bg hover:brightness-110",
-      secondary: "border border-line bg-surface text-fg hover:border-muted",
+      primary: "bg-accent text-bg hover:brightness-110",
+      secondary: "border border-line bg-bg-2 text-fg hover:border-line-strong hover:bg-surface",
       ghost: "text-muted hover:bg-surface hover:text-fg",
     },
-    size: { md: "min-h-11 px-4", lg: "min-h-12 px-6" },
+    size: { md: "min-h-11 px-4", lg: "min-h-12 px-6 text-base" },
   },
   defaultVariants: { variant: "primary", size: "md" },
 });

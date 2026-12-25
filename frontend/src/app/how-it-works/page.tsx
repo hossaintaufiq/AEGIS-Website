@@ -23,11 +23,11 @@ export default function HowItWorks() {
         <ol className="relative ml-2 border-l">
           {CASE.map((c) => (
             <li key={c.stage} className="reveal relative pb-14 pl-8 last:pb-0">
-              <span className={`absolute -left-[7px] top-1.5 size-3.5 rounded-full border-2 ${c.stage === "Approve" ? "border-amber bg-amber" : "border-muted bg-bg"}`} aria-hidden />
+              <span className={`absolute -left-[7px] top-1.5 size-3.5 rounded-full border-2 ${c.stage === "Approve" ? "border-accent bg-accent" : "border-muted bg-bg"}`} aria-hidden />
               <p className="tabular font-mono text-sm text-muted">{c.time} · {c.stage}</p>
               <div className="mt-2 grid gap-5 lg:grid-cols-[1.3fr_1fr]">
                 <div><h3 className="text-2xl font-medium">{c.title}</h3><p className="mt-2 max-w-xl text-muted">{c.text}</p></div>
-                <p className={`plate self-start p-4 font-mono text-sm ${c.stage === "Approve" ? "!border-amber text-amber" : ""}`}>{c.artifact}</p>
+                <p className={`plate self-start p-4 font-mono text-sm ${c.stage === "Approve" ? "!border-accent text-accent" : ""}`}>{c.artifact}</p>
               </div>
             </li>
           ))}

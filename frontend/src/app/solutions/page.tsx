@@ -20,13 +20,13 @@ const ADVANTAGES = [
 export default function Solutions() {
   return (
     <Shell>
-      <div className="bg-[#101216]">
+      <div>
         <section className={`${wrap} grid items-center gap-8 py-12 lg:grid-cols-[1.1fr_1fr] lg:py-16`}>
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted">Solutions · Inside AEGIS</p>
             <h1 className="mt-5 text-4xl font-semibold leading-[1.08] sm:text-6xl">See how your business stays protected.</h1>
             <p className="mt-6 max-w-xl text-lg text-muted">From the first suspicious signal to the final human decision, discover how AEGIS turns autonomous investigation into accountable action.</p>
-            <a href="#inside" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded bg-amber px-6 font-semibold text-bg hover:brightness-110">Explore the system<ArrowDown className="size-4" aria-hidden /></a>
+            <a href="#inside" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded bg-accent px-6 font-semibold text-bg hover:brightness-110">Explore the system<ArrowDown className="size-4" aria-hidden /></a>
           </div>
           <WorldDiagram labels={false} className="mx-auto w-full max-w-xl" />
         </section>
@@ -46,7 +46,7 @@ export default function Solutions() {
           </div>
         </section>
 
-        <section aria-labelledby="industry-title" className="border-t border-white/10 bg-[#0d0f13] py-20 sm:py-28">
+        <section aria-labelledby="industry-title" className="border-t border-white/10 bg-deep py-20 sm:py-28">
           <div className={wrap}>
             <h2 id="industry-title" className={h2}>Solutions by industry</h2>
             <Industries />
@@ -70,7 +70,7 @@ export default function Solutions() {
           </div>
         </section>
 
-        <section aria-labelledby="end-title" className="border-t border-amber/50 bg-[linear-gradient(180deg,#1c1710,#101216)] py-20">
+        <section aria-labelledby="end-title" className="border-t border-accent/50 bg-[linear-gradient(180deg,var(--surface),var(--bg-2))] py-20">
           <div className={`${wrap} flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between`}>
             <h2 id="end-title" className={h2}>See accountability in action.</h2>
             <div className="flex flex-wrap gap-3">

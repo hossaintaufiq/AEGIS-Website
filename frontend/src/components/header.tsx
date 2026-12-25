@@ -59,7 +59,7 @@ export function Header() {
 
   return (
     <header ref={root} className="sticky top-0 z-40 border-b bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[96rem] items-center justify-between gap-4 px-4 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
         <Link href="/" aria-label="AEGIS home" className="flex min-h-11 items-center" onClick={close}><Logo /></Link>
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV.map((item) => item.children
