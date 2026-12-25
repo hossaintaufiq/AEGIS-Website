@@ -19,6 +19,37 @@ const NAV: Item[] = [
   { label: "Company", children: [{ label: "Investors", href: "/investors", hint: "Vision, scope and roadmap" }, { label: "Contact", href: "/contact", hint: "Product, enterprise and investor enquiries" }] },
 ];
 
+const row = "flex min-h-12 w-full items-center border-b text-base";
+
+/** Phone menu: the same items as the desktop bar, with each group opening in place. */
+function MobileNav({ path, onNavigate }: { path: string; onNavigate: () => void }) {
+  // The group holding the current page starts open.
+  const [open, setOpen] = useState<string | null>(() => NAV.find((i) => i.children?.some((c) => c.href === path))?.label ?? null);
+  return (
+    <nav id="mobile-menu" aria-label="Mobile" className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t bg-bg px-5 py-3 lg:hidden">
+      {NAV.map((item) => item.children ? (
+        <div key={item.label}>
+          <button type="button" aria-expanded={open === item.label} onClick={() => setOpen(open === item.label ? null : item.label)} className={cn(row, "justify-between")}>
+            {item.label}<ChevronDown className={cn("size-4 text-muted transition-transform", open === item.label && "rotate-180")} aria-hidden />
+          </button>
+          {open === item.label && (
+            <ul className="fade border-b py-1 pl-4">
+              {item.children.map((c) => (
+                <li key={c.href}>
+                  <Link href={c.href} onClick={onNavigate} aria-current={path === c.href ? "page" : undefined} className="flex min-h-11 items-center text-[0.95rem] text-muted aria-[current=page]:text-accent">{c.label}</Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ) : (
+        <Link key={item.label} href={item.href!} onClick={onNavigate} aria-current={path === item.href ? "page" : undefined} className={cn(row, "aria-[current=page]:text-accent")}>{item.label}</Link>
+      ))}
+      <Link href="/contact" onClick={onNavigate} className="flex min-h-12 items-center text-base">Book a Call</Link>
+    </nav>
+  );
+}
+
 /** A disclosure menu: opens on click, closes on Escape, outside click or navigation. */
 function Dropdown({ item, open, onToggle }: { item: Item; open: boolean; onToggle: (open: boolean) => void }) {
   return (
@@ -74,13 +105,7 @@ export function Header() {
           </button>
         </div>
       </div>
-      {mobile && (
-        <nav id="mobile-menu" aria-label="Mobile" className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t bg-bg px-5 py-3 lg:hidden">
-          {NAV.flatMap((i) => i.children ?? [{ label: i.label, href: i.href! }]).concat({ label: "Book a Call", href: "/contact" } as never).map((l) => (
-            <Link key={l.label} href={l.href} onClick={close} className="flex min-h-12 items-center border-b text-base last:border-b-0">{l.label}</Link>
-          ))}
-        </nav>
-      )}
+      {mobile && <MobileNav path={path} onNavigate={close} />}
     </header>
   );
 }
