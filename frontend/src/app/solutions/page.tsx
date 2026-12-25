@@ -20,7 +20,7 @@ const ADVANTAGES = [
 export default function Solutions() {
   return (
     <Shell>
-      <div className="bg-bg-2">
+      <div>
         <section className={`${wrap} grid items-center gap-8 py-12 lg:grid-cols-[1.1fr_1fr] lg:py-16`}>
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted">Solutions · Inside AEGIS</p>

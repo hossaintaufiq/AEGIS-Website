@@ -49,6 +49,7 @@ test("menus work with the keyboard and on phones", async ({ page }) => {
   await expect(resources).toHaveAttribute("aria-expanded", "false");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "Menu" }).click();
+  await page.getByRole("navigation", { name: "Mobile" }).getByRole("button", { name: "Company" }).click();
   await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Investors" }).click();
   await expect(page).toHaveURL(/\/investors$/);
 });

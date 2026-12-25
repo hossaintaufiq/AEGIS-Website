@@ -81,6 +81,14 @@ h1, h2 { letter-spacing: -0.05em; }
 }
 .signal { stroke-dasharray: 0 100; }
 @media (prefers-reduced-motion: no-preference) { .signal { stroke-dasharray: 14 100; } }
+/* Hero typing. One animation per letter shows it with the cursor beside it, then drops the cursor. */
+@media (prefers-reduced-motion: no-preference) {
+  .type { color: transparent; animation: type-letter linear forwards; }
+}
+@keyframes type-letter {
+  0%, 99% { color: var(--accent); box-shadow: 0.07em 0 0 var(--accent); }
+  100% { color: var(--accent); box-shadow: none; }
+}
 @keyframes draw { from { stroke-dashoffset: 1; } 45%, to { stroke-dashoffset: 0; } }
 @keyframes signal { to { stroke-dashoffset: -100; } }
 @keyframes flow { to { stroke-dashoffset: -18; } }

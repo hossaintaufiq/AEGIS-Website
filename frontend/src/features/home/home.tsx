@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 import { Architecture } from "./architecture";
 import { Capabilities } from "./capabilities";
 import { Preview } from "./preview";
+import { TypedLine } from "./typed-line";
+import { HeroBackground } from "@/components/backdrop/hero-background";
 import { Wordmark } from "@/components/wordmark";
 
 const APPROACHES = [
@@ -26,13 +28,14 @@ export function Home() {
     <>
       <section className="relative overflow-hidden">
         <div className="tech-grid absolute inset-0" aria-hidden />
-        <div className={cn(wrap, "relative flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center py-16 text-center")}>
+        <HeroBackground />
+        <div className={cn(wrap, "pointer-events-none relative flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center py-16 text-center")}>
           <Wordmark />
           <h1 className="rise relative -mt-[2vw] text-[2.5rem] leading-[1.02] sm:text-6xl lg:-mt-6 lg:text-7xl" style={{ animationDelay: "300ms" }}>
-            Autonomous AI defense. <span className="block text-muted">Human accountability.</span>
+            Autonomous AI defense. <TypedLine text="Human accountability." />
           </h1>
           <p className="rise mt-7 max-w-2xl text-lg text-muted" style={{ animationDelay: "400ms" }}>Specialized AI agents monitor, investigate and explain threats around the clock. <strong className="font-medium text-fg">Every consequential decision remains under human control.</strong></p>
-          <div className="rise mt-9 flex flex-wrap justify-center gap-3" style={{ animationDelay: "500ms" }}>
+          <div className="rise pointer-events-auto mt-9 flex flex-wrap justify-center gap-3" style={{ animationDelay: "500ms" }}>
             <LinkButton href={LOGIN_URL} arrow>Launch Demo</LinkButton>
             <LinkButton href="/platform" variant="secondary">Explore platform</LinkButton>
           </div>
