@@ -35,7 +35,7 @@ export function Footer() {
           <p>AEGIS{COMPANY && ` by ${COMPANY}`}. The demo runs on simulated, fictional data.</p>
           <ul className="flex flex-wrap gap-4">
             {CONTACT_EMAIL && <li><a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>}
-            {LEGAL_LINKS.map((l) => <li key={l.href}><Link className="underline" href={l.href}>{l.label}</Link></li>)}
+            {LEGAL_LINKS.map((l) => <li key={l.href}><Link className="underline" href={l.href} target="_blank" rel="noopener">{l.label}</Link></li>)}
           </ul>
         </div>
       </div>
