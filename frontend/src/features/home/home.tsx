@@ -39,7 +39,7 @@ export function Home() {
             <LinkButton href={LOGIN_URL} arrow>Launch Demo</LinkButton>
             <LinkButton href="/platform" variant="secondary">Explore platform</LinkButton>
           </div>
-          <p className="rise mt-8 font-mono text-xs text-muted" style={{ animationDelay: "600ms" }}>In development. The demo runs on simulated data.</p>
+          <p className="rise mt-8 font-mono text-xs text-muted" style={{ animationDelay: "600ms" }}>The demo runs on simulated data.</p>
         </div>
       </section>
 
