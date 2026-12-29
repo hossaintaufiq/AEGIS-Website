@@ -32,7 +32,7 @@ export function Footer() {
         </div>
         <div className="mt-14"><Wordmark /></div>
         <div className="mt-6 flex flex-wrap justify-between gap-3 border-t pt-6 text-sm text-muted">
-          <p>AEGIS{COMPANY && ` by ${COMPANY}`}. In development. The demo runs on simulated, fictional data.</p>
+          <p>AEGIS{COMPANY && ` by ${COMPANY}`}. The demo runs on simulated, fictional data.</p>
           <ul className="flex flex-wrap gap-4">
             {CONTACT_EMAIL && <li><a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>}
             {LEGAL_LINKS.map((l) => <li key={l.href}><Link className="underline" href={l.href}>{l.label}</Link></li>)}

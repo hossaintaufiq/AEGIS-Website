@@ -8,7 +8,7 @@ export const metadata = { title: "Contact", description: "Product, enterprise, i
 const TOPICS = [
   ["Product", "Whether AEGIS fits what you run."],
   ["Enterprise", "Several teams, review requirements or private deployment."],
-  ["Investors", "Scope, roadmap and what still has to be proven."],
+  ["Investors", "Vision, scope and how to get involved."],
   ["Demo", "A guided walk through a simulated case."],
 ];
 

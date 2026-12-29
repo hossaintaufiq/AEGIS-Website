@@ -19,16 +19,15 @@ export const ARTICLES: Article[] = [
   {
     slug: "getting-started", group: "Start here", title: "Getting started", summary: "See AEGIS work in a few minutes, on simulated data.",
     sections: [
-      { id: "what-you-need", title: "What you need", blocks: [p("A web browser. The demo has ready-made accounts and needs no installation or connection to your systems."), note("AEGIS is in development. Nothing here protects a live system yet.")] },
+      { id: "what-you-need", title: "What you need", blocks: [p("A web browser. The demo has ready-made accounts and needs no installation or connection to your systems."), note("The demo runs on simulated, fictional data.")] },
       { id: "first-case", title: "Run your first case", blocks: [ol("Open the demo sign-in page.", "Pick a demo account and choose Sign in with SSO.", "Open an incident and follow its evidence.", "Switch to the Approver account and decide a waiting action.", "Find the decision in the audit log."), link(LOGIN_URL, "Open the demo")] },
       { id: "next", title: "Where to go next", blocks: [ul("Product overview explains what AEGIS is.", "Core concepts defines the terms used in a case.", "Human approval model sets out who can decide.")] },
     ],
   },
   {
-    slug: "overview", group: "Start here", title: "Product overview", summary: "What AEGIS is for and what exists today.",
+    slug: "overview", group: "Start here", title: "Product overview", summary: "What AEGIS is for.",
     sections: [
       { id: "purpose", title: "Purpose", blocks: [p("AEGIS is an autonomous AI defense platform built around human accountability. Specialized agents watch, investigate and explain suspicious activity. A named person approves consequential actions, and decisions are recorded.")] },
-      { id: "today", title: "What exists today", blocks: [ul("A product demo with client and staff views, on simulated data.", "Scripted attack scenarios that stop at an approval step."), p("Live detection and connections to customer systems are still being built.")] },
     ],
   },
   {
@@ -69,7 +68,6 @@ export const ARTICLES: Article[] = [
     sections: [
       { id: "firewall", title: "Is AEGIS a firewall?", blocks: [p("No. It works on copies of events, investigates them and proposes a response. It does not sit in your traffic.")] },
       { id: "alone", title: "Can the AI act on its own?", blocks: [p("Alerting your team is automatic. Anything that affects users or systems waits for approval.")] },
-      { id: "live", title: "Can I use it on my systems today?", blocks: [p("Not yet. The demo runs on simulated data and live protection is still being built."), link("/contact", "Contact us")] },
       { id: "secrets", title: "What is never stored?", blocks: [p("The design rejects or masks passwords, card numbers and session tokens as events arrive.")] },
     ],
   },
