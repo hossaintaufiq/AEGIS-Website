@@ -8,7 +8,7 @@ import { Wordmark } from "./wordmark";
 const GROUPS = [
   { title: "Product", links: [["Platform", "/platform"], ["Solutions", "/solutions"], ["Pricing", "/pricing"], ["Demo", LOGIN_URL]] },
   { title: "Resources", links: [["Documentation", "/docs"], ["How It Works", "/how-it-works"], ["Security", "/security"]] },
-  { title: "Company", links: [["Investors", "/investors"], ["Contact", "/contact"]] },
+  { title: "Company", links: [["Companies", "/companies"], ["Investors", "/investors"], ["Contact", "/contact"]] },
 ];
 
 export function Footer() {

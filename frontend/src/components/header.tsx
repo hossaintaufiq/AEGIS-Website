@@ -16,7 +16,7 @@ const NAV: Item[] = [
   { label: "Solutions", href: "/solutions" },
   { label: "Resources", children: [{ label: "Documentation", href: "/docs", hint: "Guides to the product and demo" }, { label: "How It Works", href: "/how-it-works", hint: "One case, five stages" }] },
   { label: "Pricing", href: "/pricing" },
-  { label: "Company", children: [{ label: "Investors", href: "/investors", hint: "Vision and scope" }, { label: "Contact", href: "/contact", hint: "Product, enterprise and investor enquiries" }] },
+  { label: "Company", children: [{ label: "Companies", href: "/companies", hint: "Who has agreed to use AEGIS" }, { label: "Investors", href: "/investors", hint: "Vision and scope" }, { label: "Contact", href: "/contact", hint: "Product, enterprise and investor enquiries" }] },
 ];
 
 const row = "flex min-h-12 w-full items-center border-b text-base";
