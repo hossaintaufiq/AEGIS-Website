@@ -1,12 +1,12 @@
 import { LinkButton } from "@/components/button";
 import { PageHero, Rows, Section, Shell } from "@/components/layout";
 
-export const metadata = { title: "Security", description: "The safeguards AEGIS is designed around, and what has not been proven yet." };
+export const metadata = { title: "Security", description: "The safeguards AEGIS is built on." };
 
 export default function Security() {
   return (
     <Shell>
-      <PageHero eyebrow="Security" title="A security tool has to be safe itself" lead="These are design principles. The demo illustrates them on simulated data; live protection is still being built." />
+      <PageHero eyebrow="Security" title="A security tool has to be safe itself" lead="These are the principles AEGIS is built on. The demo shows them on simulated data." />
       <Section title="Control stays with you">
         <Rows items={[
           { title: "A named approver", text: "Nothing consequential happens until a person signs it. Nobody can approve their own request." },
@@ -17,7 +17,7 @@ export default function Security() {
           { title: "No retaliation", text: "AEGIS defends systems you authorize. It never attacks anyone." },
         ]} />
       </Section>
-      <Section alt title="What we have not proven yet" lead="AEGIS holds no security certification and has no measured results from live attacks. Results, including misses and false alarms, will be published after testing.">
+      <Section alt title="Certification and testing" lead="AEGIS holds no security certification and has no published results from live attacks.">
         <LinkButton href="/contact" variant="secondary">Ask us about it</LinkButton>
       </Section>
     </Shell>

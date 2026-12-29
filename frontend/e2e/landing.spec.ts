@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const PAGES = ["/", "/platform", "/how-it-works", "/solutions", "/security", "/docs", "/docs/getting-started", "/docs/overview", "/docs/concepts", "/docs/workflow", "/docs/approvals", "/docs/demo-guide", "/docs/faq", "/pricing", "/investors", "/contact"];
+const PAGES = ["/", "/platform", "/how-it-works", "/solutions", "/security", "/docs", "/docs/getting-started", "/docs/overview", "/docs/concepts", "/docs/workflow", "/docs/approvals", "/docs/demo-guide", "/docs/faq", "/pricing", "/companies", "/investors", "/contact", "/privacy", "/terms"];
 
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 

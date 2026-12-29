@@ -8,7 +8,7 @@ import { Wordmark } from "./wordmark";
 const GROUPS = [
   { title: "Product", links: [["Platform", "/platform"], ["Solutions", "/solutions"], ["Pricing", "/pricing"], ["Demo", LOGIN_URL]] },
   { title: "Resources", links: [["Documentation", "/docs"], ["How It Works", "/how-it-works"], ["Security", "/security"]] },
-  { title: "Company", links: [["Investors", "/investors"], ["Contact", "/contact"]] },
+  { title: "Company", links: [["Companies", "/companies"], ["Investors", "/investors"], ["Contact", "/contact"]] },
 ];
 
 export function Footer() {
@@ -32,10 +32,10 @@ export function Footer() {
         </div>
         <div className="mt-14"><Wordmark /></div>
         <div className="mt-6 flex flex-wrap justify-between gap-3 border-t pt-6 text-sm text-muted">
-          <p>AEGIS{COMPANY && ` by ${COMPANY}`}. In development. The demo runs on simulated, fictional data.</p>
+          <p>AEGIS{COMPANY && ` by ${COMPANY}`}. The demo runs on simulated, fictional data.</p>
           <ul className="flex flex-wrap gap-4">
             {CONTACT_EMAIL && <li><a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>}
-            {LEGAL_LINKS.map((l) => <li key={l.href}><Link className="underline" href={l.href}>{l.label}</Link></li>)}
+            {LEGAL_LINKS.map((l) => <li key={l.href}><Link className="underline" href={l.href} target="_blank" rel="noopener">{l.label}</Link></li>)}
           </ul>
         </div>
       </div>

@@ -11,4 +11,7 @@ export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
 export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL || "";
 
 /** Add a link here only when the page it points to exists. */
-export const LEGAL_LINKS: { label: string; href: string }[] = [];
+export const LEGAL_LINKS: { label: string; href: string }[] = [
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms and Conditions", href: "/terms" },
+];

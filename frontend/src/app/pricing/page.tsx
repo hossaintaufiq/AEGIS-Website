@@ -3,19 +3,18 @@ import { PageHero, Section, Shell } from "@/components/layout";
 import { COMPARISON, PLANS } from "@/config/pricing";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "Pricing", description: "Proposed AEGIS plans. Pricing is not final; book a call." };
+export const metadata = { title: "Pricing", description: "AEGIS plans. Book a call for pricing." };
 
 const FAQ = [
-  ["What does it cost?", "Pricing is not finalized. Tell us what you run and we will talk it through."],
+  ["What does it cost?", "Pricing depends on what you run. Tell us and we will talk it through."],
   ["Is the demo free?", "Yes. Sign in with one of the demo accounts on the application's login page. It runs on simulated data."],
-  ["Can I buy live protection today?", "Not yet. Live detection is still being built, and the plans below describe the intended offer."],
-  ["Will the plan contents change?", "They may. The comparison is proposed scope, not a contract."],
+  ["Will the plan contents change?", "They may. Your agreement sets the final scope."],
 ];
 
 export default function Pricing() {
   return (
     <Shell>
-      <PageHero eyebrow="Pricing" title="Plans that keep the same promise" lead="Every plan is designed around human approval and a record of it. Prices are not set yet." />
+      <PageHero eyebrow="Pricing" title="Plans that keep the same promise" lead="Every plan is designed around human approval and a record of it. Book a call for pricing." />
       <Section title="Choose by how you work">
         <ul className="grid border-y lg:grid-cols-3">
           {PLANS.map((p) => (
@@ -29,7 +28,7 @@ export default function Pricing() {
           ))}
         </ul>
       </Section>
-      <Section alt title="Compare" lead="Proposed scope for each plan.">
+      <Section alt title="Compare" lead="What each plan covers.">
         <div tabIndex={0} className="overflow-x-auto">
           <table className="w-full min-w-xl text-left text-sm">
             <thead><tr><th className="border-b py-3 pr-4 font-medium">Feature</th>{PLANS.map((p) => <th key={p.name} className="border-b py-3 pr-4 font-medium">{p.name}</th>)}</tr></thead>
