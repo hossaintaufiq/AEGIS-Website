@@ -102,3 +102,9 @@ h1, h2 { letter-spacing: -0.05em; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Legal documents are plain white pages, without the dark background or its animation. */
+html:has(.legal) { color-scheme: light; }
+body:has(.legal) { background: #fff; }
+body:has(.legal) > canvas { display: none; }
+body:has(.legal) :focus-visible { outline-color: #111; }
